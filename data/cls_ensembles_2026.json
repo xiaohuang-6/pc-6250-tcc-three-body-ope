@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "description": "Verbatim CLS, HadSpec, and HAL QCD lattice ensemble parameters cited in PC-6250 primary sources.",
+  "ensembles": [
+    {
+      "name": "X252",
+      "collaboration": "CLS (Alharazin et al., arXiv:2602.17204; RUB seminar 2026-11-10)",
+      "Nf": "2+1",
+      "L_over_a": 36,
+      "T_over_a": 128,
+      "Mpi_L": 3.4,
+      "Mpi_MeV": 280.0,
+      "a_fm": 0.064,
+      "N_LapH": 48,
+      "MDstar_over_MD": 1.07041,
+      "MDstar_over_MD_err": 0.00063,
+      "MD_MeV_approx": 1927.0,
+      "note": "MD_MeV not explicitly quoted in 2602.17204; tuned to average of physical D0, D+, Ds+ masses (~1903.4 MeV); 1927 MeV used as sensitivity baseline alongside 1903.4 MeV."
+    },
+    {
+      "name": "X253",
+      "collaboration": "CLS (Alharazin et al., arXiv:2602.17204; RUB seminar 2026-11-10)",
+      "Nf": "2+1",
+      "L_over_a": 40,
+      "T_over_a": 128,
+      "Mpi_L": 3.7,
+      "Mpi_MeV": 280.0,
+      "a_fm": 0.064,
+      "N_LapH": 64,
+      "MDstar_over_MD": 1.07041,
+      "MDstar_over_MD_err": 0.00063,
+      "MD_MeV_approx": 1927.0,
+      "note": "Same lattice spacing and pion mass as X252 with larger spatial extent."
+    },
+    {
+      "name": "U101",
+      "collaboration": "CLS (Padmanath & Prelovsek, arXiv:2202.10110; Prelovsek et al., arXiv:2504.03473)",
+      "Nf": "2+1",
+      "L_over_a": 24,
+      "T_over_a": 128,
+      "Mpi_L": 2.925,
+      "Mpi_MeV": 280.0,
+      "a_fm": 0.08636,
+      "MD_MeV": 1927.0,
+      "MDstar_MeV": 2049.0,
+      "N_cfgs": 255
+    },
+    {
+      "name": "H105",
+      "collaboration": "CLS (Padmanath & Prelovsek, arXiv:2202.10110; Prelovsek et al., arXiv:2504.03473)",
+      "Nf": "2+1",
+      "L_over_a": 32,
+      "T_over_a": 96,
+      "Mpi_L": 3.9,
+      "Mpi_MeV": 280.0,
+      "a_fm": 0.08636,
+      "MD_MeV": 1927.0,
+      "MDstar_MeV": 2049.0,
+      "N_cfgs": 490
+    },
+    {
+      "name": "HadSpec_L16",
+      "collaboration": "HadSpec (Whyte, Wilson, Thomas, arXiv:2405.15741; Lachini & Briceno, arXiv:2607.19009)",
+      "Nf": "2+1",
+      "L_over_as": 16,
+      "anisotropy_xi": 3.5,
+      "at_inv_MeV": 5666.0,
+      "Mpi_MeV": 391.0,
+      "at_Mpi": 0.06906,
+      "MD_MeV": 1886.0,
+      "MDstar_MeV": 2010.0
+    },
+    {
+      "name": "HadSpec_L20",
+      "collaboration": "HadSpec (Whyte, Wilson, Thomas, arXiv:2405.15741; Lachini & Briceno, arXiv:2607.19009)",
+      "Nf": "2+1",
+      "L_over_as": 20,
+      "anisotropy_xi": 3.5,
+      "at_inv_MeV": 5666.0,
+      "Mpi_MeV": 391.0,
+      "at_Mpi": 0.06906,
+      "MD_MeV": 1886.0,
+      "MDstar_MeV": 2010.0
+    },
+    {
+      "name": "HadSpec_L24",
+      "collaboration": "HadSpec (Whyte, Wilson, Thomas, arXiv:2405.15741; Lachini & Briceno, arXiv:2607.19009)",
+      "Nf": "2+1",
+      "L_over_as": 24,
+      "anisotropy_xi": 3.5,
+      "at_inv_MeV": 5666.0,
+      "Mpi_MeV": 391.0,
+      "at_Mpi": 0.06906,
+      "MD_MeV": 1886.0,
+      "MDstar_MeV": 2010.0
+    }
+  ],
+  "subchannel_fits_2602_17204_and_seminar": {
+    "DD_I1_2602_17204_X252_8levels": {
+      "source": "arXiv:2602.17204 lines 240-244",
+      "n_levels": 8,
+      "n_params": 3,
+      "C1": -0.454, "C1_err": 0.014,
+      "C2": -1.96, "C2_err": 0.77,
+      "C3": -26.3, "C3_err": 8.5,
+      "chi2": 5.58,
+      "dof": 5,
+      "reported_chi2_over_dof": 1.17,
+      "reported_a0_MD": 2.21, "reported_a0_MD_err": 0.07,
+      "reported_r0_MD": -3.91, "reported_r0_MD_err": 1.54
+    },
+    "DD_I1_RUB_Nov26_X252_X253_16levels": {
+      "source": "RUB_seminar_Nov26.pdf slides 23-24",
+      "n_levels": 16,
+      "n_params": 3,
+      "C1": -0.437, "C1_err": 0.012,
+      "C2": -4.48, "C2_err": 0.85,
+      "C3": -14.2, "C3_err": 9.8,
+      "chi2": 13.02,
+      "dof": 13,
+      "reported_a0_MD": 2.29, "reported_a0_MD_err": 0.06,
+      "reported_r0_MD": -8.9, "reported_r0_MD_err": 1.7
+    },
+    "Dpi_Ihalf_2602_17204_32levels": {
+      "source": "arXiv:2602.17204 lines 266-273; RUB_seminar_Nov26.pdf slide 26",
+      "n_levels": 32,
+      "n_priors": 1,
+      "n_params": 4,
+      "prior_g": 0.55, "prior_g_err": 0.10,
+      "q0s_sq_over_MD_sq": 0.0080, "q0s_sq_over_MD_sq_err": 0.0018,
+      "q0s_sq_over_MD_sq_seminar": 0.00801, "q0s_sq_over_MD_sq_seminar_err": 0.00182,
+      "r0s_MD": -7.91, "r0s_MD_err": 0.80,
+      "MDstar_over_MD": 1.07041, "MDstar_over_MD_err": 0.00063,
+      "reported_g_label_literal": "g M_D = 0.542(96)",
+      "g_value": 0.542, "g_err": 0.096,
+      "chi2": 36.50,
+      "dof": 29,
+      "reported_chi2_over_dof": 1.26
+    },
+    "DDstar_DDpi_2602_17204_X252_12levels": {
+      "source": "arXiv:2602.17204 lines 286-291",
+      "n_levels": 12,
+      "chi2_K3_zero": 247.0,
+      "chi2_K3E_only": 104.0, "dof_K3E_only": 11,
+      "chi2_K3E_plus_iso": 66.0, "dof_K3E_plus_iso": 10
+    },
+    "simultaneous_RUB_Nov26_62levels": {
+      "source": "RUB_seminar_Nov26.pdf slides 27-28",
+      "X252_levels": 31, "X252_chi2": 34.61, "X252_dof": 25, "X252_chi2_over_dof": 1.38,
+      "X253_levels": 31, "X253_chi2": 38.64, "X253_dof": 25, "X253_chi2_over_dof": 1.55,
+      "combined_levels": 62, "combined_chi2": 88.51, "combined_dof": 56, "combined_chi2_over_dof": 1.58,
+      "block_Dpi_X252_chi2": 16.30, "block_Dpi_X252_levels": 16,
+      "block_Dpi_X253_chi2": 7.14, "block_Dpi_X253_levels": 16,
+      "block_DDpi_X252_chi2": 19.07, "block_DDpi_X252_levels": 15,
+      "block_DDpi_X253_chi2": 22.63, "block_DDpi_X253_levels": 15
+    }
+  }
+}

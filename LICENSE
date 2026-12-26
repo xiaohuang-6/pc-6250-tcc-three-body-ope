@@ -1,0 +1,27 @@
+Apache License
+Version 2.0, January 2004
+http://www.apache.org/licenses/
+
+Code in this repository (`scripts/`, `verify.sh`) is licensed under the
+Apache License, Version 2.0. Prose, documentation, and derived numerical
+summaries (`proof.md`, `README.md`, `log.md`, `results/`, `data/`) are
+licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+All data entries in `data/` consist solely of transcribed numerical
+parameters and published summary statistics with full bibliographic
+attribution to open-access primary arXiv sources. No copyrighted LaTeX
+sources, figures, or arXiv tarballs are redistributed in this repository.
+
+Copyright 2026 Xiao Huang (Duke University, ORCID 0000-0002-8680-7029).
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this certified partial-result analysis of PC-006250, please cite it as below."
+title: "Certified Relativistic OPE Kernels, Left-Hand-Cut Analyticity Bounds, AIC/FV Audits, BRH Pole Reproduction, and Primary-Literature Errata for Three-Body T_cc^+ Lattice QCD (PC-006250)"
+authors:
+  - family-names: Huang
+    given-names: Xiao
+    affiliation: Duke University
+    orcid: https://orcid.org/0000-0002-8680-7029
+license: Apache-2.0

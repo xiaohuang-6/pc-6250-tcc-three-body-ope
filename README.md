@@ -1,0 +1,38 @@
+# PC-006250: Three-body lattice-QCD extraction of the $T_{cc}^+$ pole with the one-pion-exchange cut
+
+**Scope:** Certified **partial result** advancing the open physics core of [PC-6250](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6250) directly from open-access primary sources (2022–2026). No raw CLS `X252`/`X253` correlators or covariance matrices are publicly released as of 2026-12-26; none are fabricated here.
+
+## Highlights
+
+- **Exact relativistic cut hierarchy (`T1`, SymPy + 80-dps Arb):** Certifies $E_{\mathrm{lhc}}^2 = 2(m_1^2+m_2^2) - m_{\mathrm{ex}}^2$, moving-cut pinch points $E_{c,1}, E_{c,2}$, and $I=1$ $DD$ decoupling thresholds across CLS `X252`/`X253`, `U101`/`H105`, Collins Sets 1–5, HadSpec ($m_\pi=391\ \mathrm{MeV}$), HAL QCD ($m_\pi=146.4\ \mathrm{MeV}$), and physical isospin-averaged masses.
+- **Exact SymPy derivation of all 12 relativistic spin-1 OPE coefficients (`T2`, `arXiv:2607.19009v1`):** Exposes two fatal printed LaTeX errata (`E6`: reversed $D/D^\star$ labels at line 693 causing $+13.2\%$ to $+25.0\%$ errors; `E7`: $-\zeta(2f+\zeta)$ instead of $-\zeta(2f+3\zeta)$ in Eq. (725), exact difference $+g^2\zeta^2/6$, causing a $p^{-4}$ threshold divergence instead of $p^{+4}$).
+- **Exact 80-dps BRH $\leftrightarrow$ RFT equivalence, $D^\star$ residue matching, & CLS subchannel audit (`T3`):** Verifies `arXiv:2609.02840v1` Eqs. (447), (626), (730), (807), and (964) to $\le 5.43\times 10^{-82}$, `arXiv:2409.17059v3` Appendix D, `arXiv:2505.05466v2` matching constants, and `RUB_seminar_Nov26.pdf` 62-level simultaneous $\chi^2$ cross-block correlation ($+23.37$, or $26.40\%$ of total $\chi^2 = 88.51$).
+- **16-model AIC re-analysis & finite-volume exponential budget (`T4`):** Recomputes exact AIC weights, statistical vs. systematic variance breakdown ($>70\%$ systematic in $g$ and $\operatorname{Re} E_{\mathrm{pole}}$), Gaussian tail bounds ($\max e^{-\alpha p_{\mathrm{cut}}^2} = 0.017510 \le 0.02$), and $\sigma_{\mathrm{sys}}$ for `X252` ($0.0947$), `X253` ($0.0697$), `U101` ($0.1191$), `H105` ($0.0493$), and HadSpec $L/a_s \in \{16,20,24\}$.
+- **Independent coupled-channel ${}^3S_1$–${}^3D_1$ relativistic BRH solver (`T5`):** Reproduces `arXiv:2607.19009v1` Lüscher $g=0$ virtual state ($0.683505\,a_t^{-1}$ vs. $0.683$), reference fit `#3` complex pole ($0.681964 - i\,0.004487\,a_t^{-1}$ vs. $0.682(2) - i\,0.005(1)$) and factorized residues ($c({}^3S_1)=1.6684\,e^{i\,1.0011\pi/2}$, $c({}^3D_1)=0.3632\,e^{-i\,1.0268\pi/2}$), above-threshold elastic unitarity, $g$-ramp, and $m_\pi$-trajectory ($\Gamma: 50.79 \to 27.05\ \mathrm{MeV}$ from $391 \to 280\ \mathrm{MeV}$).
+- **12 verified primary-literature errata (`T6`, `E1`–`E12`)** documented with exact line locators in [proof.md](proof.md).
+
+## Repository Layout
+
+- `proof.md` — Complete derivations, certified tables, errata catalog, and references.
+- `log.md` — Chronological research, debugging, and verification log.
+- `scripts/verify_all.py` — Deterministic SymPy + 80-dps Arb/`mpmath` + BRH solver verification suite.
+- `scripts/tamper_suite.py` — 16 independent negative/tamper tests (`TAMPER_TESTS_REJECTED=16/16`).
+- `data/*.json` — Transcribed published parameters and summary tables (no arXiv `.tex` tarballs or figures redistributed).
+- `results/summary.json`, `results/check_output.txt` — Certified deterministic outputs verified byte-identical across double-run and fresh remote clean-clone replay.
+- `trace/events.jsonl` — Sanitized research-tool trajectory.
+- `manifest.json` — SHA-256 hashes and byte sizes of all tracked deliverables.
+- `verify.sh` — Single-command end-to-end verification (`verify_all.py`, `tamper_suite.py`, `PYC_COUNT=0`, `LEAK_HITS=0`).
+
+## Reproducing
+
+```bash
+./verify.sh
+```
+
+Requires Python 3.13+ with `sympy`, `mpmath`, `python-flint`, and `numpy`.
+
+## Licensing & Attribution
+
+- **Code** (`scripts/`, `verify.sh`): Apache License 2.0.
+- **Prose and derived numerical tables** (`proof.md`, `README.md`, `log.md`, `results/`, `data/`): CC BY 4.0.
+- **Author:** Xiao Huang, Duke University (`https://orcid.org/0000-0002-8680-7029`).

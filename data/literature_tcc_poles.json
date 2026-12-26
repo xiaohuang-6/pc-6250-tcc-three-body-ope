@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "description": "Verbatim published T_cc^+ pole determinations across lattice QCD and three-body/LHC reanalyses (2022-2026).",
+  "poles": [
+    {
+      "ref": "arXiv:2202.10110v4 (Padmanath & Prelovsek 2022)",
+      "method": "QC2 Luscher + ERE (no OPE)",
+      "mpi_MeV": 280.0, "mD_MeV": 1927.0, "mDstar_MeV": 2049.0,
+      "type": "virtual_bound_state",
+      "dE_MeV": -9.9, "dE_err_plus": 3.6, "dE_err_minus_abstract": -7.1, "dE_err_minus_table": -7.2,
+      "Im_dE_MeV": 0.0,
+      "locator": "Abstract vs Table I line 270"
+    },
+    {
+      "ref": "arXiv:2302.04505v3 (Lyu et al. 2023, HAL QCD)",
+      "method": "HAL QCD potential (m_pi=146.4 MeV)",
+      "mpi_MeV": 146.4, "mD_MeV": null, "mDstar_MeV": null,
+      "type": "virtual_bound_state",
+      "dE_keV": -59.0, "Im_dE_MeV": 0.0,
+      "locator": "Table line 282"
+    },
+    {
+      "ref": "arXiv:2302.04505v3 (Lyu et al. 2023, HAL QCD)",
+      "method": "HAL QCD OPE-modified (m_pi=135.0 MeV)",
+      "mpi_MeV": 135.0, "mD_MeV": null, "mDstar_MeV": null,
+      "type": "bound_state",
+      "dE_keV": -45.0, "Im_dE_MeV": 0.0,
+      "locator": "Table line 282"
+    },
+    {
+      "ref": "arXiv:2312.01930v2 (Meng et al. 2024)",
+      "method": "EFT plane-wave FV cont.+OPE (Fit 2)",
+      "mpi_MeV": 280.0, "mD_MeV": 1927.0, "mDstar_MeV": 2049.0,
+      "type": "subthreshold_complex_pair_85pct",
+      "dE_MeV": -6.6, "dE_err_MeV": 1.5, "Im_dE_MeV": -4.0, "Im_dE_err_MeV": 3.7,
+      "chi2_over_dof": "2.95/6",
+      "locator": "Table I line 302"
+    },
+    {
+      "ref": "arXiv:2402.14715v3 (Collins et al. 2024, Set 2)",
+      "method": "Chiral-EFT LS + OPE (no 3B)",
+      "mpi_MeV": 280.0, "mD_MeV": 1927.0, "mDstar_MeV": 2049.0,
+      "type": "subthreshold_complex_pair",
+      "dE_MeV": -6.9, "dE_err_MeV": 0.5, "Im_dE_MeV": -8.3, "Im_dE_err_MeV": 0.8,
+      "locator": "Table I lines 229-232"
+    },
+    {
+      "ref": "arXiv:2405.15741v2 (Whyte, Wilson, Thomas 2024)",
+      "method": "Coupled DD*-D*D* QC2 Luscher (no OPE)",
+      "mpi_MeV": 391.0, "mD_MeV": 1886.0, "mDstar_MeV": 2010.0,
+      "type": "virtual_bound_state",
+      "E_MeV": 3834.0, "E_err_MeV": 31.0, "Im_dE_MeV": 0.0,
+      "locator": "Eq. line 733"
+    },
+    {
+      "ref": "arXiv:2409.17059v3 (Dawid, Romero-Lopez, Sharpe 2025)",
+      "method": "RFT 3B DDpi S-D (g=0.50, mD^2*K3E=1.9e5)",
+      "mpi_MeV": 280.0, "mD_MeV": 1927.0, "mDstar_MeV": 2049.0,
+      "type": "subthreshold_complex_pair",
+      "E_over_mD": 2.05797, "Im_E_over_mD": 0.00463,
+      "locator": "Table I line 1141"
+    },
+    {
+      "ref": "arXiv:2409.17059v3 (Dawid, Romero-Lopez, Sharpe 2025)",
+      "method": "RFT 3B DDpi S-D (g=0.55, mD^2*K3E=1.9e5)",
+      "mpi_MeV": 280.0, "mD_MeV": 1927.0, "mDstar_MeV": 2049.0,
+      "type": "subthreshold_complex_pair",
+      "E_over_mD": 2.05469, "Im_E_over_mD": 0.00578,
+      "locator": "Table I line 1141"
+    },
+    {
+      "ref": "arXiv:2409.17059v3 (Dawid, Romero-Lopez, Sharpe 2025)",
+      "method": "RFT 3B DDpi S-D (g=0.61, mD^2*K3E=1.9e5)",
+      "mpi_MeV": 280.0, "mD_MeV": 1927.0, "mDstar_MeV": 2049.0,
+      "type": "subthreshold_complex_pair",
+      "E_over_mD": 2.05035, "Im_E_over_mD": 0.00626,
+      "locator": "Table I line 1141"
+    },
+    {
+      "ref": "arXiv:2409.17059v3 (Dawid, Romero-Lopez, Sharpe 2025)",
+      "method": "RFT 3B DDpi S-only (g=0.55, mD^2*K3E=1.9e5)",
+      "mpi_MeV": 280.0, "mD_MeV": 1927.0, "mDstar_MeV": 2049.0,
+      "type": "subthreshold_complex_pair",
+      "E_over_mD": 2.05396, "Im_E_over_mD": 0.00589,
+      "locator": "Table I line 1140"
+    },
+    {
+      "ref": "arXiv:2504.03473v2 (Prelovsek et al. 2025)",
+      "method": "EFT FV + OPE, D(*)D* ops only",
+      "mpi_MeV": 280.0, "mD_MeV": 1927.0, "mDstar_MeV": 2049.0,
+      "type": "subthreshold_complex_pair",
+      "dE_MeV": -8.5, "Im_dE_MeV": -10.3,
+      "chi2_over_dof": "2.4",
+      "locator": "Table line 531"
+    },
+    {
+      "ref": "arXiv:2504.03473v2 (Prelovsek et al. 2025)",
+      "method": "EFT FV + OPE + [cc][ud] diquark ops",
+      "mpi_MeV": 280.0, "mD_MeV": 1927.0, "mDstar_MeV": 2049.0,
+      "type": "subthreshold_complex_pair",
+      "dE_MeV": -5.2, "Im_dE_MeV": -6.3,
+      "chi2_over_dof": "1.4",
+      "locator": "Table line 531"
+    },
+    {
+      "ref": "arXiv:2505.05466v2 (Dawid, Romero-Lopez, Sharpe 2025)",
+      "method": "RFT 3B (matched K3E*mD^2=4e4)",
+      "mpi_MeV": 280.0, "mD_MeV": 1927.0, "mDstar_MeV": 2049.0,
+      "type": "subthreshold_complex_pair",
+      "E_over_mD": 2.0573, "Im_E_over_mD": 0.0079,
+      "locator": "Table I line 1125"
+    },
+    {
+      "ref": "arXiv:2505.05466v2 (Dawid, Romero-Lopez, Sharpe 2025)",
+      "method": "LS EFT (matched c0*mD^2=-11.75)",
+      "mpi_MeV": 280.0, "mD_MeV": 1927.0, "mDstar_MeV": 2049.0,
+      "type": "subthreshold_complex_pair",
+      "E_over_mD": 2.0587, "Im_E_over_mD": 0.0068,
+      "locator": "Table I line 1125"
+    },
+    {
+      "ref": "arXiv:2505.05466v2 (Dawid, Romero-Lopez, Sharpe 2025)",
+      "method": "BRH 2B rel. (matched K0^(0)=137.9)",
+      "mpi_MeV": 280.0, "mD_MeV": 1927.0, "mDstar_MeV": 2049.0,
+      "type": "subthreshold_complex_pair",
+      "E_over_mD": 2.0591, "Im_E_over_mD": 0.0073,
+      "locator": "Table I line 1125"
+    },
+    {
+      "ref": "arXiv:2607.19009v1 (Lachini & Briceno 2026)",
+      "method": "BRH 2B QC + OPE (AIC 16-model avg)",
+      "mpi_MeV": 391.0, "mD_MeV": 1886.0, "mDstar_MeV": 2010.0,
+      "type": "subthreshold_complex_pair",
+      "E_MeV": 3854.0, "E_err_MeV": 15.0, "Im_dE_MeV": -27.5, "Im_dE_err_MeV": 7.0,
+      "locator": "Eq. (307)-(309) (Gamma=55(14) vs prose line 317 Gamma=54(14))"
+    }
+  ],
+  "collins_2402_14715_5sets": [
+    {"set": 1, "mD_GeV": 1.762, "mDstar_GeV": 1.898, "reported_Eth_GeV": 3.660, "reported_muD_GeV": 0.914, "dE_pole1_Re": -8.3, "dE_pole1_Im": -9.1, "dE_pole2_Re": -8.3, "dE_pole2_Im": 9.0},
+    {"set": 2, "mD_GeV": 1.927, "mDstar_GeV": 2.049, "reported_Eth_GeV": 3.976, "reported_muD_GeV": 0.993, "dE_pole1_Re": -6.9, "dE_pole1_Im": -8.3, "dE_pole2_Re": -6.9, "dE_pole2_Im": 8.3},
+    {"set": 3, "mD_GeV": 2.064, "mDstar_GeV": 2.176, "reported_Eth_GeV": 4.240, "reported_muD_GeV": 1.059, "dE_pole1_Re": -5.9, "dE_pole1_Im": -7.3, "dE_pole2_Re": -5.9, "dE_pole2_Im": 7.3},
+    {"set": 4, "mD_GeV": 2.191, "mDstar_GeV": 2.294, "reported_Eth_GeV": 4.485, "reported_muD_GeV": 1.121, "dE_pole1_Re": -5.0, "dE_pole1_Im": -6.2, "dE_pole2_Re": -5.0, "dE_pole2_Im": 6.2},
+    {"set": 5, "mD_GeV": 2.415, "mDstar_GeV": 2.506, "reported_Eth_GeV": 4.922, "reported_muD_GeV": 1.230, "dE_pole1_Re": -1.2, "dE_pole1_Im": 0.0,  "dE_pole2_Re": -5.8, "dE_pole2_Im": 0.0}
+  ],
+  "dawid_2505_05466_matching": {
+    "source": "arXiv:2505.05466v2 lines 1058-1100",
+    "mD_MeV": 1927.0, "mDstar_MeV": 2049.0, "mpi_MeV": 280.0,
+    "Lambda_MeV": 500.0, "fpi_MeV": 130.0, "g": 0.5464,
+    "K3E_mD2": 40000.0,
+    "reported_mpi_over_mD": 0.1453,
+    "reported_Delta_over_mD": 0.06331,
+    "reported_q0_NR_over_mD": 0.1308,
+    "reported_q0_rel_over_mD": 0.1266,
+    "reported_Lambda_over_mD": 0.2595,
+    "reported_zeta2_rel_over_mD2": 2.235,
+    "reported_zeta2_NR_over_mD2": 2.386,
+    "reported_a1": 2.927e-4, "reported_a2": 8.224e-8,
+    "reported_c0_mD2": -11.75,
+    "reported_b1": 2.342e-3, "reported_b2": 3.512e-5,
+    "reported_INR0_BRH_thr": 3.387e-3,
+    "reported_K0_0": 137.9
+  }
+}

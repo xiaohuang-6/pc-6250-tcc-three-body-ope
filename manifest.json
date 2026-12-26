@@ -1,0 +1,20 @@
+{
+  "file_count": 14,
+  "files": {
+    "CITATION.cff": "9f1d9cfbf3151ab150a95aee0566a9842328af32fa7874a6d36af59a54af3373",
+    "LICENSE": "eb463b6c49a14cfc4cf5858f13ef7febafa44a5c03103484750cf5e8181f96af",
+    "README.md": "46cc3ba24ba5201d7185cfc8ab9d4dc17c6a8f7be6ccda66a04fb38b060ebe34",
+    "data/cls_ensembles_2026.json": "70719619bb3aadf694c0802e5f622dfed961e65083950eb1d874ebea2fc355f5",
+    "data/hadspec_2607_19009_tables.json": "e08bd92bf85fbeacef8752f8088cef14056f907b44db3995b82dd03d4ac66fcd",
+    "data/literature_tcc_poles.json": "7b8125a39c91fd26460e0ceac34e542c268f35e5eef425b6c7e23ff7e78a5671",
+    "log.md": "679800762f50ccea05b9029bd7eed86562c7fdb0aed63e659885e30b254dba8c",
+    "proof.md": "ec54406140fdc56ee55865d17dce889a47d706fe82b7546765741e30ebf2ef42",
+    "results/check_output.txt": "e612544602d6a6efc5f31eaf6ba0b0fe3161804edff5515ebe23a0f09351516c",
+    "results/summary.json": "675ede8b8a05fb12615ac4ca17a1b70947da92a007eed6b1c78ef917b56a073c",
+    "scripts/tamper_suite.py": "f8ae05908b47c0c40345513c51b89d2f129367becac27cbfc2fd1f81fc58da51",
+    "scripts/verify_all.py": "30ef356de509b0bf473a13ed54d5b90a679c680a65bc08a10f70a2d703cbd2eb",
+    "trace/events.jsonl": "ac67e5f8edd6b26c489d8701b5f17fcacb90d3eb0aafc8313b04254696de0a48",
+    "verify.sh": "72535f40b6c2407a35e2d6325bdd72a8d72282b8aad95bc9788d45732ff44add"
+  },
+  "schema_version": "1.0"
+}
