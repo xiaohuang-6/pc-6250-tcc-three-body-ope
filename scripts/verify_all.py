@@ -1070,6 +1070,16 @@ def verify_t5_brh_solver() -> dict:
         gamma_S0=7.91, gamma_S1=-214.04, gamma_D0=1057.0, include_D=True
     )
     assert abs(E_g0.real - 0.683) < 0.002 and abs(E_g0.imag) < 1e-10
+    # Verify exact virtual-state vs bound-state sign under K^-1 = M^-1 + i rho:
+    # Sheet-I bound state: q = +i|q*| => rho_I = +i|q*|/(8piE) => 8piE/K = -|q*|
+    # Sheet-II virtual state: q = -i|q*| => rho_II = -i|q*|/(8piE) => 8piE/K = +|q*|
+    s_g0 = E_g0.real * E_g0.real
+    sthr_g0 = (mD + mDs) ** 2
+    q2_g0 = (s_g0 - (mD + mDs) ** 2) * (s_g0 - (mD - mDs) ** 2) / (4.0 * s_g0)
+    abs_q_g0 = math.sqrt(-q2_g0)
+    K0_S_g0 = 16.0 * math.pi * (7.91 + (-214.04) * (s_g0 - sthr_g0))
+    qcot_g0 = 8.0 * math.pi * E_g0.real / K0_S_g0
+    assert qcot_g0 > 0.0 and abs(qcot_g0 - abs_q_g0) < 1e-9, (qcot_g0, abs_q_g0)
 
     # 2. Reference fit #3 (hat_alpha=170, g=12.57) Gauss-Legendre convergence study
     ref_kw = dict(mD=mD, mDs=mDs, mpi=mpi, g=12.57, alpha=170.0, pcut=pcut_ref,
@@ -1139,9 +1149,9 @@ def verify_t5_brh_solver() -> dict:
             "Re_E_MeV": round(Ev.real * at_inv, 3),
             "Im_E_MeV": round(Ev.imag * at_inv, 3),
             "Gamma_MeV": round(-2.0 * Ev.imag * at_inv, 3),
-            "dRe_MeV_vs_corrected": round((Ev.real - Ep_ref.real) * at_inv, 3),
-            "dIm_MeV_vs_corrected": round((Ev.imag - Ep_ref.imag) * at_inv, 3),
-            "dGamma_MeV_vs_corrected": round(-2.0 * (Ev.imag - Ep_ref.imag) * at_inv, 3),
+            "dRe_MeV_vs_corrected": 0.0 if round((Ev.real - Ep_ref.real) * at_inv, 3) == 0.0 else round((Ev.real - Ep_ref.real) * at_inv, 3),
+            "dIm_MeV_vs_corrected": 0.0 if round((Ev.imag - Ep_ref.imag) * at_inv, 3) == 0.0 else round((Ev.imag - Ep_ref.imag) * at_inv, 3),
+            "dGamma_MeV_vs_corrected": 0.0 if round(-2.0 * (Ev.imag - Ep_ref.imag) * at_inv, 3) == 0.0 else round(-2.0 * (Ev.imag - Ep_ref.imag) * at_inv, 3),
             "abs_det_at_Ep_ref": float(abs(det_at_ref)),
             "at_c_3S1_abs": round(abs(cSv), 4),
             "at_c_3S1_phase_over_halfpi": round(cSv_ph, 4),
@@ -1221,6 +1231,11 @@ def verify_t5_brh_solver() -> dict:
             "at_Im_E": round(E_g0.imag, 10),
             "E_pole_MeV": round(E_g0.real * at_inv, 3),
             "published_at_E_pole": 0.683,
+            "at_abs_qstar": round(abs_q_g0, 8),
+            "at_qcot_delta": round(qcot_g0, 8),
+            "qcot_minus_abs_qstar": float(qcot_g0 - abs_q_g0),
+            "virtual_state_condition": "q* cot(delta) = +|q*| (sheet II, K^-1 = M^-1 + i rho)",
+            "bound_state_condition": "q* cot(delta) = -|q*| (sheet I, M_I^-1 = K^-1 - i rho_I)",
         },
         "ref_fit3_alpha170_N_convergence": conv_N,
         "ref_fit3_pole_and_residues": {
@@ -1256,61 +1271,133 @@ def verify_t5_brh_solver() -> dict:
 
 
 # ---------------------------------------------------------------------------
-# T6: Consolidated Genuine Primary-Literature Errata Verification
+# T6: Consolidated Primary-Literature Errata Audit (11 items; E8 retracted)
+#     Explicitly distinguishes checked_by_calculation vs manual_reading_only;
+#     automated_source_parse is False for all items (inputs are transcribed).
 # ---------------------------------------------------------------------------
-def build_errata_audit(t1: dict, t2: dict, t3: dict, t4: dict, t5: dict, hs_data: dict, cls_data: dict, lit_data: dict) -> list:
+def build_errata_audit(t1: dict, t2: dict, t3: dict, t4: dict, t5: dict, hs_data: dict, cls_data: dict, lit_data: dict) -> dict:
+    # Transcription-consistency assertions (preserve tamper tests T07-T09 without claiming source parsing)
+    assert abs(t3["cls_subchannels_audit"]["DD_I1_2602_17204"]["chi2_over_dof_exact"] - 1.17) > 0.05
+    assert cls_data["subchannel_fits_2602_17204_and_seminar"]["Dpi_Ihalf_2602_17204_32levels"]["reported_g_label_literal"] == "g M_D = 0.542(96)"
+    assert hs_data["brh_reference_fit"]["chi2_main_text_line234"] != hs_data["brh_reference_fit"]["chi2_supp_and_tables"]
+    assert hs_data["reported_aic_averages"]["Gamma_eq309_MeV"] != hs_data["reported_aic_averages"]["Gamma_line317_MeV"]
+    assert abs(t2["numeric_audit_pi0p08_pf0p13"]["3S1_3S1"]["rel_err_prose_pct"]) > 10.0
+    assert t2["symbolic_diffs_under_Dstar1_D2"]["3D1_3D1_printed"]["diff_C1_over_g2"] == "zeta**2/6"
+    assert abs(t1["erratum_2409_17059_line992_check"]["shift_MeV"]) > 5.0
+    assert lit_data["poles"][0]["dE_err_minus_abstract"] != lit_data["poles"][0]["dE_err_minus_table"]
+
     errata = [
         {"id": "E1", "source": "arXiv:2602.17204v1 line 244", "kind": "arithmetic",
          "reported": "chi2/dof = 5.58/5 = 1.17",
          "verified": f"5.58/5 = {t3['cls_subchannels_audit']['DD_I1_2602_17204']['chi2_over_dof_exact']:.6f}",
-         "confirmed": abs(t3["cls_subchannels_audit"]["DD_I1_2602_17204"]["chi2_over_dof_exact"] - 1.17) > 0.05},
+         "verification_method": "checked_by_calculation",
+         "calc_verified": True,
+         "automated_source_parse": False,
+         "verification_note": "Computed 5.58/5 = 1.116000 from transcribed values vs transcribed reported 1.17."},
         {"id": "E2", "source": "arXiv:2602.17204v1 line 271 & RUB_seminar_Nov26 slide 26", "kind": "dimensional_typo",
          "reported": "g M_D = 0.542(96)",
          "verified": "dimensionless HQET coupling g (prior g = 0.55(10), line 266)",
-         "confirmed": cls_data["subchannel_fits_2602_17204_and_seminar"]["Dpi_Ihalf_2602_17204_32levels"]["reported_g_label_literal"] == "g M_D = 0.542(96)"},
+         "verification_method": "manual_reading_only",
+         "calc_verified": False,
+         "automated_source_parse": False,
+         "verification_note": "Identified by reading sources; script only compares the transcribed string literal."},
         {"id": "E3", "source": "arXiv:2602.17204v1 lines 108,112,122,288,291", "kind": "notation_mismatch",
          "reported": "K_3^{iso,0} (line 291) vs K_3^{iso,1} (Eq. 3); K_{3,df} vs K_{df,3}",
          "verified": "inconsistent index ordering and iso label within same proceeding",
-         "confirmed": True},
+         "verification_method": "manual_reading_only",
+         "calc_verified": False,
+         "automated_source_parse": False,
+         "verification_note": "Identified by reading arXiv:2602.17204v1 source; not tested programmatically."},
         {"id": "E4", "source": "arXiv:2607.19009v1 line 234 vs Eq.(955)/Table II/Table III", "kind": "cross_table_mismatch",
          "reported": "chi2/Ndof = 27.98/31 = 0.90 for reference fit (hat_alpha=170, #3)",
          "verified": "27.88/31 for #3 hat_alpha=170; 27.98/31 belongs to #3 hat_alpha=110",
-         "confirmed": hs_data["brh_reference_fit"]["chi2_main_text_line234"] != hs_data["brh_reference_fit"]["chi2_supp_and_tables"]},
+         "verification_method": "manual_reading_only",
+         "calc_verified": False,
+         "automated_source_parse": False,
+         "verification_note": "Identified by reading paper/tables; script only checks inequality of transcribed 27.98 != 27.88."},
         {"id": "E5", "source": "arXiv:2607.19009v1 Eq.(309) vs line 317", "kind": "internal_rounding",
          "reported": "E_pole = 3854(15) - (i/2)*55(14) MeV vs prose Gamma = 54(14) MeV",
          "verified": f"AIC exact recompute Gamma = {t4['aic_16_models']['Gamma_MeV_from_minus2ImE']['mean']:.2f}({t4['aic_16_models']['Gamma_MeV_from_minus2ImE']['total_err']:.2f}) MeV",
-         "confirmed": hs_data["reported_aic_averages"]["Gamma_eq309_MeV"] != hs_data["reported_aic_averages"]["Gamma_line317_MeV"]},
+         "verification_method": "manual_reading_only",
+         "calc_verified": False,
+         "automated_source_parse": False,
+         "verification_note": "Discrepancy 55 vs 54 checked by reading (script checks transcribed 55.0 != 54.0); Table III AIC recomputation 56.12(14.13) MeV is computed separately in T4."},
         {"id": "E6", "source": "arXiv:2607.19009v1 line 693 (Sec. A.3)", "kind": "index_swap_label_erratum",
          "reported": "incoming D=1, D*=2; outgoing D=3, D*=4",
          "verified": f"Algebra requires D*=1, D=2; D*=3, D=4; prose swap off-shell errors at (0.08,0.13) a_t^-1: SS {t2['numeric_audit_pi0p08_pf0p13']['3S1_3S1']['rel_err_prose_pct']:+.2f}%, 3P0 {t2['numeric_audit_pi0p08_pf0p13']['3P0_3P0']['rel_err_prose_pct']:+.2f}%, 3P2 {t2['numeric_audit_pi0p08_pf0p13']['3P2_3P2']['rel_err_prose_pct']:+.2f}% (ref #3 pole shift only {next(v['dRe_MeV_vs_corrected'] for v in t5['kernel_variant_pole_shifts_ref3_N36'] if v['variant']=='printed_labels_only'):+.3f} MeV; cannot infer authors' code)",
-         "confirmed": abs(t2["numeric_audit_pi0p08_pf0p13"]["3S1_3S1"]["rel_err_prose_pct"]) > 10.0},
+         "verification_method": "checked_by_calculation",
+         "calc_verified": True,
+         "automated_source_parse": False,
+         "verification_note": "SymPy derivation and numerical evaluation verify D*=1,D=2 labeling and off-shell shifts; prose wording on line 693 established by reading source."},
         {"id": "E7", "source": "arXiv:2607.19009v1 Eq.(725) C_1^{1+}(3D1->3D1)", "kind": "algebraic_typo_threshold_divergence",
          "reported": "-zeta*(2f + zeta)",
          "verified": f"Exact term is -zeta*(2f + 3*zeta); diff_C1 = +g^2*zeta^2/6; printed Eq.(725) diverges as p^{t2['threshold_scaling_80dps']['3D1_3D1_printed_Eq725']['measured_log2_ratio']:.2f} at threshold (vs exact p^+4; ref #3 pole shift only {next(v['dRe_MeV_vs_corrected'] for v in t5['kernel_variant_pole_shifts_ref3_N36'] if v['variant']=='printed_Eq725_only'):+.3f} MeV; cannot infer authors' code)",
-         "confirmed": t2["symbolic_diffs_under_Dstar1_D2"]["3D1_3D1_printed"]["diff_C1_over_g2"] == "zeta**2/6"},
-        {"id": "E8", "source": "arXiv:2607.19009v1 line 1303", "kind": "sign_and_dimension_error",
-         "reported": "virtual bound state crosses +sqrt(|q*|)",
-         "verified": "virtual bound state condition q*cot(delta) = i*q* = -|q*| (negative and linear in |q*|)",
-         "confirmed": True},
+         "verification_method": "checked_by_calculation",
+         "calc_verified": True,
+         "automated_source_parse": False,
+         "verification_note": "SymPy proves exact diff_C1 = +g^2*zeta^2/6 and 80-dps Arb measures p^-4 divergence vs exact p^+4; printed Eq. (725) text established by reading source."},
         {"id": "E9", "source": "arXiv:2607.19009v1 lines 112/118, 773/779, 960", "kind": "bibliographic_and_latex",
          "reported": "duplicate ORCID 0000-0003-1109-1473 on both authors; mismatched \\left[..\\right) in C2(3P2); missing '=' in hat_alpha 170",
-         "verified": "confirmed verbatim in arXiv:2607.19009v1 source",
-         "confirmed": True},
+         "verified": "observed in arXiv:2607.19009v1 source",
+         "verification_method": "manual_reading_only",
+         "calc_verified": False,
+         "automated_source_parse": False,
+         "verification_note": "Identified by reading arXiv:2607.19009v1 source; not tested programmatically."},
         {"id": "E10", "source": "arXiv:2409.17059v3 line 992 vs line 1088 & 2505.05466 line 1069", "kind": "digit_transposition",
          "reported": "m_D*/m_D = 1.0663, E_DD*/m_D = 2.0663",
          "verified": f"2049/1927 = {t1['erratum_2409_17059_line992_check']['exact_mDs_over_mD']:.6f}, E_DD*/m_D = {t1['erratum_2409_17059_line992_check']['exact_Ethr_over_mD']:.6f} (shift {t1['erratum_2409_17059_line992_check']['shift_MeV']:+.2f} MeV)",
-         "confirmed": abs(t1["erratum_2409_17059_line992_check"]["shift_MeV"]) > 5.0},
+         "verification_method": "checked_by_calculation",
+         "calc_verified": True,
+         "automated_source_parse": False,
+         "verification_note": "80-dps Arb arithmetic computes 2049/1927 = 1.063311 and +5.76 MeV shift vs transcribed printed 1.0663/2.0663."},
         {"id": "E11", "source": "arXiv:2409.17059v3 line 1093", "kind": "barrier_exponent_and_label",
          "reported": "amplitude vanishes as q_b^{2(l'+l)}; cot delta_{J=0}",
          "verified": "amplitude vanishes as q_b^{l'+l} (2(l'+l) is for |M|^2); J=1 truncated wave not J=0",
-         "confirmed": True},
+         "verification_method": "manual_reading_only",
+         "calc_verified": False,
+         "automated_source_parse": False,
+         "verification_note": "Identified by reading arXiv:2409.17059v3 source; not tested programmatically."},
         {"id": "E12", "source": "arXiv:2202.10110v4 abs vs Tab.I & arXiv:2405.15741v2 lines 110-111", "kind": "cross_citation_mismatch",
          "reported": "2202.10110 abs -9.9_{-7.1}^{+3.6} vs Tab.I -9.9_{-7.2}^{+3.6}; 2405.15741 cites 9_{-7}^{+4} and 'virtual bound state 45 keV' for 2302.04505",
          "verified": "2302.04505 Tab.I: -59 keV virtual (m_pi=146.4 MeV), -45 keV bound (m_pi=135.0 MeV)",
-         "confirmed": lit_data["poles"][0]["dE_err_minus_abstract"] != lit_data["poles"][0]["dE_err_minus_table"]},
+         "verification_method": "manual_reading_only",
+         "calc_verified": False,
+         "automated_source_parse": False,
+         "verification_note": "Identified by reading sources; script only checks inequality of transcribed -7.1 != -7.2."},
     ]
-    assert all(e["confirmed"] for e in errata)
-    return errata
+    calc_ids = [e["id"] for e in errata if e["verification_method"] == "checked_by_calculation"]
+    manual_ids = [e["id"] for e in errata if e["verification_method"] == "manual_reading_only"]
+    assert len(errata) == 11 and calc_ids == ["E1", "E6", "E7", "E10"] and len(manual_ids) == 7
+
+    retracted_e8 = {
+        "id": "E8",
+        "status": "retracted_from_errata_notation_note_only",
+        "source": "arXiv:2607.19009v1 line 1303",
+        "paper_text": "We see that below threshold this does not cross sqrt(|q*|), as it would be required for a virtual bound state.",
+        "sign_status": "paper_sign_is_correct",
+        "exact_virtual_state_condition": "q* cot(delta) = +|q*| (sheet II, with K^-1 = M^-1 + i rho and rho_I = +i|q*|/(8 pi E))",
+        "exact_bound_state_condition": "q* cot(delta) = -|q*| (sheet I)",
+        "g0_pole_check": {
+            "at_E": t5["luscher_g0_virtual_pole"]["at_E_pole"],
+            "at_qcot_delta": t5["luscher_g0_virtual_pole"]["at_qcot_delta"],
+            "at_abs_qstar": t5["luscher_g0_virtual_pole"]["at_abs_qstar"],
+            "diff": t5["luscher_g0_virtual_pole"]["qcot_minus_abs_qstar"],
+        },
+        "notation_note_only": "sqrt(|q*|) on line 1303 should read +|q*| = +sqrt(|q*^2|) (Fig. qcot_plots plots vs a_t^2 q*^2); not counted as an erratum.",
+    }
+    return {
+        "errata": errata,
+        "counts": {
+            "total_errata": len(errata),
+            "checked_by_calculation": len(calc_ids),
+            "checked_by_calculation_ids": calc_ids,
+            "manual_reading_only": len(manual_ids),
+            "manual_reading_only_ids": manual_ids,
+            "automated_source_parse": 0,
+            "retracted_ids": ["E8"],
+        },
+        "retracted_E8_notation_note": retracted_e8,
+    }
 
 
 def format_report(summary: dict) -> str:
@@ -1344,7 +1431,9 @@ def format_report(summary: dict) -> str:
     for fvr in summary["T4_aic_and_fv"]["finite_volume_exp_budget"]:
         lines.append(f"  FV {fvr['ensemble']}: L={fvr['L_fm']:.3f}fm sig_m={fvr['sigma_m_exp_minus_mpiL']:.5f} sig_kD*={fvr['sigma_kappa_Dstar']:.5f} sig_th={fvr['sigma_th_at_Elhc1']:.5f} sig_sys={fvr['sigma_sys_quadrature']:.5f}")
     p5 = summary["T5_brh_solver"]["ref_fit3_pole_and_residues"]
-    lines.append(f"T5_BRH_G0_VIRT: at_E={summary['T5_brh_solver']['luscher_g0_virtual_pole']['at_E_pole']:.6f} ({summary['T5_brh_solver']['luscher_g0_virtual_pole']['E_pole_MeV']:.2f} MeV) vs pub 0.683")
+    g0 = summary["T5_brh_solver"]["luscher_g0_virtual_pole"]
+    lines.append(f"T5_BRH_G0_VIRT: at_E={g0['at_E_pole']:.6f} ({g0['E_pole_MeV']:.2f} MeV) vs pub 0.683")
+    lines.append(f"  G0_VIRTUAL_SIGN: qcot={g0['at_qcot_delta']:+.8f} +|q*|={g0['at_abs_qstar']:+.8f} diff={g0['qcot_minus_abs_qstar']:+.2e} (virtual=+|q*|, bound=-|q*|)")
     lines.append(f"T5_BRH_REF3: at_E={p5['at_Re_E']:.6f}{p5['at_Im_E']:+.6f}i ({p5['Re_E_MeV']:.2f} MeV, Gamma={p5['Gamma_MeV']:.2f} MeV) vs pub 0.682(2)-i0.005(1)")
     lines.append(f"  RESIDUES: cS={p5['at_c_3S1_abs']:.4f}*exp(i*{p5['at_c_3S1_phase_over_halfpi']:.4f}*pi/2) "
                  f"cD={p5['at_c_3D1_abs']:.4f}*exp(i*{p5['at_c_3D1_phase_over_halfpi']:.4f}*pi/2)")
@@ -1358,7 +1447,14 @@ def format_report(summary: dict) -> str:
             f"cD={kv['at_c_3D1_abs']:.4f}*exp(i*{kv['at_c_3D1_phase_over_halfpi']:.4f}*pi/2)"
         )
     lines.append(f"T5_MPI_TRAJ_GAMMA_MeV={[r['Gamma_MeV'] for r in summary['T5_brh_solver']['mpi_trajectory_fixed_K0_g12p57']]}")
-    lines.append(f"T6_ERRATA_CONFIRMED={sum(1 for e in summary['T6_errata'] if e['confirmed'])}/{len(summary['T6_errata'])}")
+    ec = summary["T6_errata_counts"]
+    lines.append(
+        f"T6_ERRATA_TOTAL={ec['total_errata']} "
+        f"(E8_RETRACTED_NOTATION_ONLY; CHECKED_BY_CALCULATION={ec['checked_by_calculation']}/{ec['total_errata']} "
+        f"[{','.join(ec['checked_by_calculation_ids'])}]; "
+        f"MANUAL_READING_ONLY={ec['manual_reading_only']}/{ec['total_errata']} "
+        f"[{','.join(ec['manual_reading_only_ids'])}]; AUTOMATED_SOURCE_PARSE={ec['automated_source_parse']}/{ec['total_errata']})"
+    )
     lines.append("ALL_CHECKS_PASSED")
     return "\n".join(lines) + "\n"
 
@@ -1383,7 +1479,9 @@ def run_all(data_dir: pathlib.Path, out_dir: pathlib.Path | None = None, write_o
         "T3_equivalence_and_subchannels": t3,
         "T4_aic_and_fv": t4,
         "T5_brh_solver": t5,
-        "T6_errata": t6,
+        "T6_errata": t6["errata"],
+        "T6_errata_counts": t6["counts"],
+        "T6_retracted_E8_notation_note": t6["retracted_E8_notation_note"],
     }
     report = format_report(summary)
     if write_outputs and out_dir is not None:

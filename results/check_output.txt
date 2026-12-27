@@ -32,13 +32,14 @@ T4_AIC_16_MODELS: ESS=10.9269 max_tail=0.017510 w_alpha={'170': 0.430913, '110':
   FV HadSpec_L20: L=2.438fm sig_m=0.00798 sig_kD*=0.01206 sig_th=0.00857 sig_sys=0.01681
   FV HadSpec_L24: L=2.925fm sig_m=0.00304 sig_kD*=0.00499 sig_th=0.00331 sig_sys=0.00671
 T5_BRH_G0_VIRT: at_E=0.683505 (3872.74 MeV) vs pub 0.683
+  G0_VIRTUAL_SIGN: qcot=+0.03749410 +|q*|=+0.03749410 diff=+2.22e-16 (virtual=+|q*|, bound=-|q*|)
 T5_BRH_REF3: at_E=0.681964-0.004487i (3864.01 MeV, Gamma=50.85 MeV) vs pub 0.682(2)-i0.005(1)
   RESIDUES: cS=1.6684*exp(i*1.0011*pi/2) cD=0.3632*exp(i*-1.0268*pi/2)
   EQ725_DET_AMP=4.000e+03
-  VARIANT corrected_both: at_E=0.681964-0.004487i (3864.006-25.425i MeV, Gamma=50.850 MeV, dRe=-0.000, dGam=+0.000) cS=1.6684*exp(i*1.0011*pi/2) cD=0.3632*exp(i*-1.0268*pi/2)
+  VARIANT corrected_both: at_E=0.681964-0.004487i (3864.006-25.425i MeV, Gamma=50.850 MeV, dRe=+0.000, dGam=+0.000) cS=1.6684*exp(i*1.0011*pi/2) cD=0.3632*exp(i*-1.0268*pi/2)
   VARIANT printed_Eq725_only: at_E=0.681978-0.004507i (3864.087-25.537i MeV, Gamma=51.073 MeV, dRe=+0.081, dGam=+0.223) cS=1.6695*exp(i*1.0027*pi/2) cD=0.3716*exp(i*-1.0472*pi/2)
   VARIANT printed_labels_only: at_E=0.682572-0.004541i (3867.456-25.727i MeV, Gamma=51.454 MeV, dRe=+3.450, dGam=+0.605) cS=1.5999*exp(i*1.0142*pi/2) cD=0.3753*exp(i*-1.0210*pi/2)
   VARIANT printed_both: at_E=0.682592-0.004559i (3867.566-25.829i MeV, Gamma=51.658 MeV, dRe=+3.560, dGam=+0.808) cS=1.6003*exp(i*1.0161*pi/2) cD=0.3864*exp(i*-1.0398*pi/2)
 T5_MPI_TRAJ_GAMMA_MeV=[50.789, 44.275, 37.78, 31.11, 27.046]
-T6_ERRATA_CONFIRMED=12/12
+T6_ERRATA_TOTAL=11 (E8_RETRACTED_NOTATION_ONLY; CHECKED_BY_CALCULATION=4/11 [E1,E6,E7,E10]; MANUAL_READING_ONLY=7/11 [E2,E3,E4,E5,E9,E11,E12]; AUTOMATED_SOURCE_PARSE=0/11)
 ALL_CHECKS_PASSED

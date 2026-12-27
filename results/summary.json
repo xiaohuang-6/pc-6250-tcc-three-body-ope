@@ -880,8 +880,8 @@
         "at_c_3S1_abs": 1.6684,
         "at_c_3S1_phase_over_halfpi": 1.0011,
         "dGamma_MeV_vs_corrected": 0.0,
-        "dIm_MeV_vs_corrected": -0.0,
-        "dRe_MeV_vs_corrected": -0.0,
+        "dIm_MeV_vs_corrected": 0.0,
+        "dRe_MeV_vs_corrected": 0.0,
         "fix_DD_Eq725": true,
         "swap_DDs_Dstar1_D2": true,
         "variant": "corrected_both",
@@ -977,7 +977,12 @@
       "E_pole_MeV": 3872.739,
       "at_E_pole": 0.6835049,
       "at_Im_E": 0.0,
-      "published_at_E_pole": 0.683
+      "at_abs_qstar": 0.0374941,
+      "at_qcot_delta": 0.0374941,
+      "bound_state_condition": "q* cot(delta) = -|q*| (sheet I, M_I^-1 = K^-1 - i rho_I)",
+      "published_at_E_pole": 0.683,
+      "qcot_minus_abs_qstar": 2.220446049250313e-16,
+      "virtual_state_condition": "q* cot(delta) = +|q*| (sheet II, K^-1 = M^-1 + i rho)"
     },
     "mpi_trajectory_fixed_K0_g12p57": [
       {
@@ -1092,102 +1097,167 @@
   },
   "T6_errata": [
     {
-      "confirmed": true,
+      "automated_source_parse": false,
+      "calc_verified": true,
       "id": "E1",
       "kind": "arithmetic",
       "reported": "chi2/dof = 5.58/5 = 1.17",
       "source": "arXiv:2602.17204v1 line 244",
+      "verification_method": "checked_by_calculation",
+      "verification_note": "Computed 5.58/5 = 1.116000 from transcribed values vs transcribed reported 1.17.",
       "verified": "5.58/5 = 1.116000"
     },
     {
-      "confirmed": true,
+      "automated_source_parse": false,
+      "calc_verified": false,
       "id": "E2",
       "kind": "dimensional_typo",
       "reported": "g M_D = 0.542(96)",
       "source": "arXiv:2602.17204v1 line 271 & RUB_seminar_Nov26 slide 26",
+      "verification_method": "manual_reading_only",
+      "verification_note": "Identified by reading sources; script only compares the transcribed string literal.",
       "verified": "dimensionless HQET coupling g (prior g = 0.55(10), line 266)"
     },
     {
-      "confirmed": true,
+      "automated_source_parse": false,
+      "calc_verified": false,
       "id": "E3",
       "kind": "notation_mismatch",
       "reported": "K_3^{iso,0} (line 291) vs K_3^{iso,1} (Eq. 3); K_{3,df} vs K_{df,3}",
       "source": "arXiv:2602.17204v1 lines 108,112,122,288,291",
+      "verification_method": "manual_reading_only",
+      "verification_note": "Identified by reading arXiv:2602.17204v1 source; not tested programmatically.",
       "verified": "inconsistent index ordering and iso label within same proceeding"
     },
     {
-      "confirmed": true,
+      "automated_source_parse": false,
+      "calc_verified": false,
       "id": "E4",
       "kind": "cross_table_mismatch",
       "reported": "chi2/Ndof = 27.98/31 = 0.90 for reference fit (hat_alpha=170, #3)",
       "source": "arXiv:2607.19009v1 line 234 vs Eq.(955)/Table II/Table III",
+      "verification_method": "manual_reading_only",
+      "verification_note": "Identified by reading paper/tables; script only checks inequality of transcribed 27.98 != 27.88.",
       "verified": "27.88/31 for #3 hat_alpha=170; 27.98/31 belongs to #3 hat_alpha=110"
     },
     {
-      "confirmed": true,
+      "automated_source_parse": false,
+      "calc_verified": false,
       "id": "E5",
       "kind": "internal_rounding",
       "reported": "E_pole = 3854(15) - (i/2)*55(14) MeV vs prose Gamma = 54(14) MeV",
       "source": "arXiv:2607.19009v1 Eq.(309) vs line 317",
+      "verification_method": "manual_reading_only",
+      "verification_note": "Discrepancy 55 vs 54 checked by reading (script checks transcribed 55.0 != 54.0); Table III AIC recomputation 56.12(14.13) MeV is computed separately in T4.",
       "verified": "AIC exact recompute Gamma = 56.12(14.13) MeV"
     },
     {
-      "confirmed": true,
+      "automated_source_parse": false,
+      "calc_verified": true,
       "id": "E6",
       "kind": "index_swap_label_erratum",
       "reported": "incoming D=1, D*=2; outgoing D=3, D*=4",
       "source": "arXiv:2607.19009v1 line 693 (Sec. A.3)",
+      "verification_method": "checked_by_calculation",
+      "verification_note": "SymPy derivation and numerical evaluation verify D*=1,D=2 labeling and off-shell shifts; prose wording on line 693 established by reading source.",
       "verified": "Algebra requires D*=1, D=2; D*=3, D=4; prose swap off-shell errors at (0.08,0.13) a_t^-1: SS +13.15%, 3P0 +25.02%, 3P2 -19.62% (ref #3 pole shift only +3.450 MeV; cannot infer authors' code)"
     },
     {
-      "confirmed": true,
+      "automated_source_parse": false,
+      "calc_verified": true,
       "id": "E7",
       "kind": "algebraic_typo_threshold_divergence",
       "reported": "-zeta*(2f + zeta)",
       "source": "arXiv:2607.19009v1 Eq.(725) C_1^{1+}(3D1->3D1)",
+      "verification_method": "checked_by_calculation",
+      "verification_note": "SymPy proves exact diff_C1 = +g^2*zeta^2/6 and 80-dps Arb measures p^-4 divergence vs exact p^+4; printed Eq. (725) text established by reading source.",
       "verified": "Exact term is -zeta*(2f + 3*zeta); diff_C1 = +g^2*zeta^2/6; printed Eq.(725) diverges as p^-4.00 at threshold (vs exact p^+4; ref #3 pole shift only +0.081 MeV; cannot infer authors' code)"
     },
     {
-      "confirmed": true,
-      "id": "E8",
-      "kind": "sign_and_dimension_error",
-      "reported": "virtual bound state crosses +sqrt(|q*|)",
-      "source": "arXiv:2607.19009v1 line 1303",
-      "verified": "virtual bound state condition q*cot(delta) = i*q* = -|q*| (negative and linear in |q*|)"
-    },
-    {
-      "confirmed": true,
+      "automated_source_parse": false,
+      "calc_verified": false,
       "id": "E9",
       "kind": "bibliographic_and_latex",
       "reported": "duplicate ORCID 0000-0003-1109-1473 on both authors; mismatched \\left[..\\right) in C2(3P2); missing '=' in hat_alpha 170",
       "source": "arXiv:2607.19009v1 lines 112/118, 773/779, 960",
-      "verified": "confirmed verbatim in arXiv:2607.19009v1 source"
+      "verification_method": "manual_reading_only",
+      "verification_note": "Identified by reading arXiv:2607.19009v1 source; not tested programmatically.",
+      "verified": "observed in arXiv:2607.19009v1 source"
     },
     {
-      "confirmed": true,
+      "automated_source_parse": false,
+      "calc_verified": true,
       "id": "E10",
       "kind": "digit_transposition",
       "reported": "m_D*/m_D = 1.0663, E_DD*/m_D = 2.0663",
       "source": "arXiv:2409.17059v3 line 992 vs line 1088 & 2505.05466 line 1069",
+      "verification_method": "checked_by_calculation",
+      "verification_note": "80-dps Arb arithmetic computes 2049/1927 = 1.063311 and +5.76 MeV shift vs transcribed printed 1.0663/2.0663.",
       "verified": "2049/1927 = 1.063311, E_DD*/m_D = 2.063311 (shift +5.76 MeV)"
     },
     {
-      "confirmed": true,
+      "automated_source_parse": false,
+      "calc_verified": false,
       "id": "E11",
       "kind": "barrier_exponent_and_label",
       "reported": "amplitude vanishes as q_b^{2(l'+l)}; cot delta_{J=0}",
       "source": "arXiv:2409.17059v3 line 1093",
+      "verification_method": "manual_reading_only",
+      "verification_note": "Identified by reading arXiv:2409.17059v3 source; not tested programmatically.",
       "verified": "amplitude vanishes as q_b^{l'+l} (2(l'+l) is for |M|^2); J=1 truncated wave not J=0"
     },
     {
-      "confirmed": true,
+      "automated_source_parse": false,
+      "calc_verified": false,
       "id": "E12",
       "kind": "cross_citation_mismatch",
       "reported": "2202.10110 abs -9.9_{-7.1}^{+3.6} vs Tab.I -9.9_{-7.2}^{+3.6}; 2405.15741 cites 9_{-7}^{+4} and 'virtual bound state 45 keV' for 2302.04505",
       "source": "arXiv:2202.10110v4 abs vs Tab.I & arXiv:2405.15741v2 lines 110-111",
+      "verification_method": "manual_reading_only",
+      "verification_note": "Identified by reading sources; script only checks inequality of transcribed -7.1 != -7.2.",
       "verified": "2302.04505 Tab.I: -59 keV virtual (m_pi=146.4 MeV), -45 keV bound (m_pi=135.0 MeV)"
     }
   ],
+  "T6_errata_counts": {
+    "automated_source_parse": 0,
+    "checked_by_calculation": 4,
+    "checked_by_calculation_ids": [
+      "E1",
+      "E6",
+      "E7",
+      "E10"
+    ],
+    "manual_reading_only": 7,
+    "manual_reading_only_ids": [
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E9",
+      "E11",
+      "E12"
+    ],
+    "retracted_ids": [
+      "E8"
+    ],
+    "total_errata": 11
+  },
+  "T6_retracted_E8_notation_note": {
+    "exact_bound_state_condition": "q* cot(delta) = -|q*| (sheet I)",
+    "exact_virtual_state_condition": "q* cot(delta) = +|q*| (sheet II, with K^-1 = M^-1 + i rho and rho_I = +i|q*|/(8 pi E))",
+    "g0_pole_check": {
+      "at_E": 0.6835049,
+      "at_abs_qstar": 0.0374941,
+      "at_qcot_delta": 0.0374941,
+      "diff": 2.220446049250313e-16
+    },
+    "id": "E8",
+    "notation_note_only": "sqrt(|q*|) on line 1303 should read +|q*| = +sqrt(|q*^2|) (Fig. qcot_plots plots vs a_t^2 q*^2); not counted as an erratum.",
+    "paper_text": "We see that below threshold this does not cross sqrt(|q*|), as it would be required for a virtual bound state.",
+    "sign_status": "paper_sign_is_correct",
+    "source": "arXiv:2607.19009v1 line 1303",
+    "status": "retracted_from_errata_notation_note_only"
+  },
   "problem_id": "PC-006250",
   "scope": "partial_result"
 }
