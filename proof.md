@@ -1,14 +1,26 @@
-# Certified Relativistic OPE Kernels, Left-Hand-Cut Analyticity Bounds, AIC/FV Audits, Coupled-Channel BRH Pole Reproduction, and Primary-Literature Errata for $T_{cc}^+$ Lattice QCD (`PC-006250`)
+# Literature Audit, Two-Body BRH Reproduction ($m_\pi \approx 391\ \mathrm{MeV}$), Relativistic Spin-1 OPE Kernel Corrections, and Primary-Literature Errata for $T_{cc}^+$ Lattice QCD (`PC-006250`)
 
 **Author:** Xiao Huang (Duke University, ORCID `https://orcid.org/0000-0002-8680-7029`)
-**Status:** Partial result (direct physics on open-access primary literature; zero fabricated CLS `X252`/`X253` spectra or covariance matrices)
-**Verification:** `SymPy 1.14.0`, 80-digit `python-flint` Arb / `mpmath`, independent coupled-channel ${}^3S_1$–${}^3D_1$ relativistic BRH integral-equation solver, double-run byte-identical replay via `./verify.sh` (`TAMPER_TESTS_REJECTED=16/16`, `PYC_COUNT=0`, `LEAK_HITS=0`).
+**Status:** Partial result — reproduction and primary-literature audit (no fit to CLS `X252`/`X253` spectra, no three-body pole extraction, no $\mathcal{K}_{\mathrm{df},3}$ constraint)
+**Verification:** `SymPy 1.14.0`, 80-digit `python-flint` Arb / `mpmath`, independent two-body coupled-channel ${}^3S_1$–${}^3D_1$ relativistic BRH integral-equation solver on published HadSpec ($m_\pi \approx 391\ \mathrm{MeV}$) parameters, double-run byte-identical replay via `./verify.sh` (`TAMPER_TESTS_REJECTED=16/16`, `PYC_COUNT=0`, `LEAK_HITS=0`).
 
 ---
 
-## 0. Honest Scope Statement
+## 0. Honest Scope Statement: What Is Reproduced, What Is New, and Relevance to `X252`/`X253`
 
-The open target of `PC-006250` asks for controlled statistical and fit-model uncertainties on the complex-conjugate $T_{cc}^+$ poles extracted from the CLS `X252` ($L/a=36$, $M_\pi L \approx 3.4$) and `X253` ($L/a=40$, $M_\pi L \approx 3.7$) ensembles at $M_\pi \approx 280\ \mathrm{MeV}$ and $a \approx 0.064\ \mathrm{fm}$ using a three-body relativistic field-theoretic (RFT) quantization condition (QC3). As of 2026-12-26, the raw `X252`/`X253` correlators, finite-volume energy tables, and full covariance matrices have not been publicly released (`RUB_seminar_Nov26.pdf`, slides 32 and 35). Consequently, this work is strictly a **partial result**: we do **not** fabricate finite-volume energies or covariance matrices, and we do **not** audit synthetic placeholder code. Instead, we directly prove, reproduce, and audit the core theoretical, numerical, statistical, and finite-volume infrastructure required to execute and validate the `PC-006250` extraction across all open-access primary sources from 2022–2026.
+The open target of `PC-006250` asks for controlled statistical and fit-model uncertainties on the complex-conjugate $T_{cc}^+$ poles extracted from the CLS `X252` ($L/a=36$, $M_\pi L \approx 3.4$) and `X253` ($L/a=40$, $M_\pi L \approx 3.7$) ensembles at $M_\pi \approx 280\ \mathrm{MeV}$ and $a \approx 0.064\ \mathrm{fm}$ using a three-body relativistic field-theoretic (RFT) quantization condition (QC3). As of 2026-12-26, the raw `X252`/`X253` correlators, finite-volume energy tables, and full covariance matrices have not been publicly released (`RUB_seminar_Nov26.pdf`, slides 32 and 35).
+
+Consequently, this work is strictly a **reproduction and primary-literature audit (partial result)**:
+- There is **no fit to the CLS `X252`/`X253` spectra**, **no three-body $T_{cc}^+$ pole extraction**, and **no $\mathcal{K}_{\mathrm{df},3}$ constraint**.
+- No synthetic finite-volume energies or covariance matrices are fabricated.
+- The pole, residue, unitarity, coupling-ramp, and $m_\pi$-trajectory calculations (Section 5) reproduce and probe the published **two-body** relativistic BRH analysis of Lachini & Briceño (`arXiv:2607.19009v1`) on HadSpec data at $m_\pi \approx 391\ \mathrm{MeV}$ (where $D^\star$ is stable).
+
+| Category | Items delivered in this repository |
+|---|---|
+| **Reproduction of published work** | Cut-hierarchy formulas (`T1`) checked against `2609.02840v1`, `2607.19009v1`, `2504.03473v2`, `2402.14715v3`, and `2409.17059v3`; 80-dps verification of published algebraic identities (`T3`: `2609.02840v1` Eqs. (447), (626), (730), (807), (964), `2409.17059v3` App. D, `2505.05466v2` matching constants); `2607.19009v1` Table III 16-model AIC re-aggregation (`T4`); independent two-body BRH solver reproduction of `2607.19009v1`'s HadSpec ($m_\pi \approx 391\ \mathrm{MeV}$) $g=0$ virtual state, ref `#3` complex pole and residues, elastic unitarity, $g$-ramp, and $m_\pi$-trajectory (`T5`). |
+| **New audit findings & derived diagnostics** | Two exact algebraic/labeling corrections (`E6`, `E7`) to the printed spin-1 OPE partial-wave expressions in `arXiv:2607.19009v1` Appendix A.3 plus a 4-variant pole/residue sensitivity check (showing ref `#3` shifts by only $0.081$–$3.560\ \mathrm{MeV}$); ten additional cataloged primary-literature errata (`E1`–`E5`, `E8`–`E12`) with exact line locators; explicit statistical vs. systematic variance shares (`71.81%` in $g$, `76.41%` in $\operatorname{Re} E_{\mathrm{pole}}$) and Kish $\mathrm{ESS}=10.9269$ from Table III; CLS `X252`/`X253` cut-hierarchy numbers and FV exponential-suppression proxies ($\sigma_m, \sigma_\kappa(D^\star), \sigma_{\mathrm{th}}, \sigma_{\mathrm{sys}}$); the `RUB_seminar_Nov26.pdf` slide 28 62-level simultaneous $\chi^2$ block-sum difference ($+23.37$, or $26.40\%$); the two virtual $D_0^*$ poles implied by the published `Dpi` ERE2 fit; and the two-body $S$-wave-only ablation. |
+
+**How, if at all, do these help the CLS `X252`/`X253` extraction?** They do **not** supply missing `X252`/`X253` data or constrain $\mathcal{K}_{\mathrm{df},3}$. In particular, errata **E6** and **E7** affect the **two-body** partial-wave spin-1 OPE expressions printed in `arXiv:2607.19009v1` Appendix A.3, **not** the three-body RFT QC3 exchange kernel $\mathcal{G}$ of `arXiv:2401.06609` / `2409.17059` / `2602.17204`. Their practical relevance is limited to pre-release checks and cross-method comparisons: (i) if a future `X252`/`X253` analysis (where $D^\star$ remains stable, $M_{D^*}-M_D \approx 134\text{--}136\ \mathrm{MeV} < M_\pi = 280\ \mathrm{MeV}$) cross-checks against the two-body BRH equations using printed Appendix A.3 expressions, **E6** and **E7** prevent $+13\text{--}25\%$ off-shell channel mislabeling and an unphysical $O(p_i^{-2}p_f^{-2})$ ${}^3D_1$ threshold divergence (even though at the $391\ \mathrm{MeV}$ ref `#3` pole itself the shifts are only $0.081$–$3.560\ \mathrm{MeV}$); (ii) the `X252`/`X253` cut hierarchy, FV proxy table ($\sigma_\kappa(D^\star), \sigma_{\mathrm{th}} \approx 2\sigma_m$), and `RUB_seminar_Nov26.pdf` cross-block $\chi^2$ audit record reference scales to verify once raw spectra and covariances are released; and (iii) the HadSpec 16-model AIC variance decomposition motivates propagating fit-model and regulator systematics alongside statistical errors.
 
 ---
 
@@ -54,7 +66,7 @@ For CLS `U101`/`H105`, $q_{\mathrm{lhc},1\pi}^2/E_{\mathrm{thr}}^2 = -10.0351 \t
 
 ---
 
-## 2. Theorem T2: Exact Partial-Wave Projection of Relativistic Spin-1 OPE Kernels and Two Fatal LaTeX Errata in `arXiv:2607.19009v1`
+## 2. Theorem T2: Exact Partial-Wave Projection of Relativistic Spin-1 OPE Kernels and Two Algebraic/Labeling Errata in `arXiv:2607.19009v1`
 
 We derive from first principles in SymPy the exact canonical-basis partial-wave projection of the symmetrized $u$-channel spin-1 OPE kernel (`arXiv:2607.19009v1`, Eqs. (477)–(529)):
 $$
@@ -77,7 +89,7 @@ using exact active Lorentz boosts, canonical spin-1 polarization vectors $\varep
 | ${}^3P_1 \to {}^3P_1$ | $+1.999331$ | $+2$ | — | $0.00\%$ |
 | ${}^3P_2 \to {}^3P_2$ | $+1.998825$ | $+2$ | — | $-19.62\%$ |
 
-Thus, implementing printed Eq. (725) verbatim destroys the $O(\zeta^2)$ cancellation between $C_1$ and $C_2 Q_0(\zeta)$, turning the required $O(p_i^2 p_f^2)$ $D$-wave barrier suppression into a catastrophic $O(p_i^{-2} p_f^{-2})$ threshold divergence! In Section 5 we confirm via pole and residue reproduction that the authors' internal code used both the corrected $(D^\star=1, D=2)$ labeling and $-\zeta(2f+3\zeta)$.
+Thus, strictly at the algebraic level, implementing printed Eq. (725) verbatim destroys the $O(\zeta^2)$ cancellation between $C_1$ and $C_2 Q_0(\zeta)$, turning the required $O(p_i^2 p_f^2)$ $D$-wave barrier suppression into an $O(p_i^{-2} p_f^{-2})$ threshold divergence (scaling as $p^{-4}$ when $p_i, p_f \to 0$ jointly). However, as shown in Section 5 (Table 3), when the coupled-channel two-body BRH pole equation is re-solved at HadSpec reference fit `#3`, the printed Eq. (725), the printed particle labels, and both together still agree with the published pole and residues within $0.51\sigma$ on five of six observables and within $2\sigma$ on $|c_D|$ (already $+1.33\sigma$ corrected vs. $+1.54\sigma$ to $+1.91\sigma$ printed; mass shifts $+0.081$ to $+3.560\ \mathrm{MeV}$). Accordingly, **E6** and **E7** are restricted to what the algebra proves about the printed text in Appendix A.3; pole and residue reproduction does **not** establish which formulas were used in the authors' internal code.
 
 In addition, SymPy verifies that the circular-cut momentum roots $k_{1,\pm}(q^\star, x)$ and $k_{2,\pm}(q^\star, x)$ (`arXiv:2607.19009v1`, Eqs. (1380)–(1408)) satisfy $(A_\pi - 2 q^\star k x)^2 = 4(m_{D,D^*}^2 + q^{\star 2})(m_{D^*,D}^2 + k^2)$ identically.
 
@@ -150,19 +162,18 @@ This explains quantitatively why `X252`/`X253` (where $\sigma_\kappa(D^\star)$ a
 
 ---
 
-## 5. Direct Coupled-Channel Relativistic BRH Solver on Published HadSpec Fits
+## 5. Two-Body Coupled-Channel Relativistic BRH Reproduction on Published HadSpec Fits ($m_\pi \approx 391\ \mathrm{MeV}$)
 
-We implement an independent Gauss–Legendre solver for the coupled ${}^3S_1$–${}^3D_1$ relativistic BRH integral equation (`arXiv:2607.19009v1`, Eqs. (594)–(650)) using our Theorem T2 corrected OPE kernels and smooth regulator $H(k^\star) = \exp[-\hat\alpha(k^{\star 2} - q^{\star 2})]$:
+We implement an independent Gauss–Legendre solver for the **two-body** coupled ${}^3S_1$–${}^3D_1$ relativistic BRH integral equation (`arXiv:2607.19009v1`, Eqs. (594)–(650), stable $D^\star$ at $m_\pi \approx 391\ \mathrm{MeV}$) using our Theorem T2 corrected OPE kernels and smooth regulator $H(k^\star) = \exp[-\hat\alpha(k^{\star 2} - q^{\star 2})]$, and also compare all four combinations of corrected vs. printed Eq. (725) and particle labels:
 
 1. **Lüscher $g=0$ virtual bound state** (`Eqs. (897)–(902)`): $a_t E_{\mathrm{pole}} = \mathbf{0.683505}$ ($3872.739\ \mathrm{MeV}$), matching reported $0.683$.
 2. **BRH reference fit `#3` ($\hat\alpha = 170$, $g = 12.57$, $a_t^2 p_{\mathrm{cut}}^2 = 0.03467$):**
-   - Quadrature convergence: $N_q \in \{20, 28, 36, 48\}$ agrees to all 8 reported digits: $a_t E_{\mathrm{pole}} = \mathbf{0.68196364 - i\,0.00448727}$ ($3864.006\ \mathrm{MeV}$, $\Gamma = 50.850\ \mathrm{MeV}$), matching `tab:pole_couplings` row 1 (`0.682(2) - i 0.005(1)`) within $0.02\sigma$ in $\operatorname{Re}$ and $0.51\sigma$ in $\operatorname{Im}$.
+   - Quadrature convergence (corrected kernels): $N_q \in \{20, 28, 36, 48\}$ agrees to all 8 reported digits: $a_t E_{\mathrm{pole}} = \mathbf{0.68196364 - i\,0.00448727}$ ($3864.006 - i\,25.425\ \mathrm{MeV}$, $\Gamma = 50.850\ \mathrm{MeV}$), matching `tab:pole_couplings` row 1 (`0.682(2) - i 0.005(1)`) within $-0.02\sigma$ in $\operatorname{Re}$ and $+0.51\sigma$ in $\operatorname{Im}$.
    - Hard-cutoff stability ($N_q=36$): increasing $a_t^2 p_{\mathrm{cut}}^2$ from $0.03467 \to 0.050 \to 0.070$ moves the pole only from $0.68196364 - i\,0.00448727$ to $0.68196508 - i\,0.00448687$ ($8.2\ \mathrm{keV}$).
-   - Cauchy-contour residue factorization:
+   - Cauchy-contour residue factorization (corrected kernels):
      - $a_t c({}^3S_1) = 1.6684\,e^{i\,1.0011\,\pi/2}$ (published: $1.7(2)\,e^{i\,1.01(2)\,\pi/2}$),
      - $a_t c({}^3D_1) = 0.3632\,e^{-i\,1.0268\,\pi/2}$ (published: $0.31(4)\,e^{-i\,1.05(9)\,\pi/2}$).
    - **S-wave-only ablation:** removing ${}^3D_1$ shifts $E_{\mathrm{pole}}$ to $0.6813298 - i\,0.0046336$ ($\Delta\operatorname{Re} E = -3.591\ \mathrm{MeV}$, $\Delta\Gamma = +1.658\ \mathrm{MeV}$).
-   - **Erratum E7 diagnostic:** substituting printed Eq. (725) at the converged pole amplifies $|\det|$ from $5.128\times 10^{-7}$ to $2.051\times 10^{-3}$ ($\mathbf{4.000\times 10^3\times}$).
    - **Elastic unitarity above threshold** (rotated contour $k(t) = t - i\epsilon_c t(p_{\mathrm{cut}}-t)$): for $a_t E \in \{0.690, 0.695, 0.700, 0.705\}$, relative error in $\operatorname{Im}\mathcal{M} = \mathcal{M}^\dagger \rho \mathcal{M}$ lies in $[5.06\times 10^{-6}, 9.74\times 10^{-5}]$ and $\max |\rho \mathcal{M}|^2 \le 0.29699 < 1$.
 3. **Coupling ramp ($g = 0 \to 12.57$, fixed ref `#3` $\mathcal{K}_0$):** $(g, \operatorname{Re} E, \Gamma)\ [\mathrm{MeV}] = (0, 3797.597, 0.000)$, $(4, 3811.474, 12.074)$, $(8, 3838.803, 35.155)$, $(10, 3851.237, 44.492)$, $(11, 3856.622, 47.755)$, $(12.57, 3864.006, 50.850)$ — turning on OPE drives the pole off the real axis into a subthreshold complex pair and shifts $\operatorname{Re} E$ upward by $+66.41\ \mathrm{MeV}$.
 4. **Exchanged pion-mass trajectory (fixed ref `#3` $\mathcal{K}_0$, $g = 12.57$):**
@@ -177,6 +188,17 @@ We implement an independent Gauss–Legendre solver for the coupled ${}^3S_1$–
 
 The width decreases monotonically by $-46.7\%$ from $50.79\ \mathrm{MeV}$ ($m_\pi=391\ \mathrm{MeV}$) to $27.05\ \mathrm{MeV}$ ($m_\pi=280\ \mathrm{MeV}$), independently confirming `arXiv:2607.19009v1` and agreeing closely with the $\Gamma \approx 30\ \mathrm{MeV}$ scale found in `arXiv:2505.05466v2` at $m_\pi \approx 280\ \mathrm{MeV}$.
 
+### Table 3. Four-Variant Kernel Comparison on Reference Fit `#3` ($N_q = 36$)
+
+| Kernel variant | $a_t E_{\mathrm{pole}}$ | $\Delta\operatorname{Re} E$ [MeV] | $\Delta\Gamma$ [MeV] | $a_t c({}^3S_1)$ | $a_t c({}^3D_1)$ | $z$-scores vs. pub ($\operatorname{Re}, \operatorname{Im}, |c_S|, \phi_S, |c_D|, \phi_D$) |
+|---|---|---:|---:|---|---|---|
+| Corrected both ($D^\star=1,D=2$; $2f+3\zeta$) | $0.681964 - i\,0.004487$ | $0.000$ | $0.000$ | $1.6684\,e^{i\,1.0011\pi/2}$ | $0.3632\,e^{-i\,1.0268\pi/2}$ | $-0.02, +0.51, -0.16, -0.45, +1.33, +0.26$ |
+| Printed Eq. (725) only ($D^\star=1,D=2$; $2f+\zeta$) | $0.681978 - i\,0.004507$ | $+0.081$ | $+0.223$ | $1.6695\,e^{i\,1.0027\pi/2}$ | $0.3716\,e^{-i\,1.0472\pi/2}$ | $-0.01, +0.49, -0.15, -0.36, +1.54, +0.03$ |
+| Printed labels only ($D=1,D^\star=2$; $2f+3\zeta$) | $0.682572 - i\,0.004541$ | $+3.450$ | $+0.605$ | $1.5999\,e^{i\,1.0142\pi/2}$ | $0.3753\,e^{-i\,1.0210\pi/2}$ | $+0.29, +0.46, -0.50, +0.21, +1.63, +0.32$ |
+| Both printed ($D=1,D^\star=2$; $2f+\zeta$) | $0.682592 - i\,0.004559$ | $+3.560$ | $+0.808$ | $1.6003\,e^{i\,1.0161\pi/2}$ | $0.3864\,e^{-i\,1.0398\pi/2}$ | $+0.30, +0.44, -0.50, +0.31, +1.91, +0.11$ |
+
+Re-solving the pole for each variant shows that the mass shifts are only $+0.081$ to $+3.560\ \mathrm{MeV}$ and the width shifts are $+0.223$ to $+0.808\ \mathrm{MeV}$; all four variants agree with the published pole and residues within $0.51\sigma$ on five of six observables ($\operatorname{Re} E, \operatorname{Im} E, |c_S|, \phi_S, \phi_D$) and within $2\sigma$ on $|c_D|$ (already $+1.33\sigma$ for the corrected kernels vs. $+1.54\sigma$ to $+1.91\sigma$ for the printed variants). Therefore, reproducing the published reference fit `#3` pole and residues **cannot** distinguish whether the authors' internal code used the corrected or printed Appendix A.3 formulas. At fixed `Ep_ref`, evaluating the printed Eq. (725) determinant gives $|\det| = 2.051\times 10^{-3}$ vs. $5.128\times 10^{-7}$ ($4.000\times 10^3\times$), which simply reflects evaluating the perturbed determinant off its shifted root ($0.681978 - i\,0.004507$).
+
 ---
 
 ## 6. Consolidated Primary-Literature Errata (`E1`–`E12`)
@@ -190,8 +212,8 @@ Every item below is verified directly against primary open-access arXiv LaTeX so
 | **E3** | `arXiv:2602.17204v1`, lines 108, 112, 122, 288, 291 | $\mathcal{K}_3^{\mathrm{iso},0}$ vs. $\mathcal{K}_3^{\mathrm{iso},1}$; $\mathcal{K}_{3,\mathrm{df}}$ vs. $\mathcal{K}_{\mathrm{df},3}$ | Inconsistent labels within same proceeding |
 | **E4** | `arXiv:2607.19009v1`, line 234 vs. Eq. (955), Tables II & III | $\chi^2/N_{\mathrm{dof}} = 27.98/31 = 0.90$ (ref `#3`, $\hat\alpha=170$) | $27.88/31$ for $\hat\alpha=170$; $27.98/31$ belongs to $\hat\alpha=110$ |
 | **E5** | `arXiv:2607.19009v1`, Eq. (309) vs. line 317 | $3854(15) - \frac{i}{2}55(14)\ \mathrm{MeV}$ vs. $\Gamma=54(14)\ \mathrm{MeV}$ | Exact AIC avg: $\Gamma = 56.12(14.13)\ \mathrm{MeV}$ |
-| **E6** | `arXiv:2607.19009v1`, line 693 (Sec. A.3) | Incoming $D=1, D^\star=2$; outgoing $D=3, D^\star=4$ | Must be $D^\star=1, D=2; D^\star=3, D=4$ ($+13.2\%$ to $+25.0\%$ errors if literal) |
-| **E7** | `arXiv:2607.19009v1`, Eq. (725) ($C_1^{1+}({}^3D_1\to{}^3D_1)$) | $-\zeta(2f+\zeta)$ | Must be $-\zeta(2f+3\zeta)$; diff $+g^2\zeta^2/6$, causing $p^{-4}$ threshold divergence |
+| **E6** | `arXiv:2607.19009v1`, line 693 (Sec. A.3) | Incoming $D=1, D^\star=2$; outgoing $D=3, D^\star=4$ | Algebra requires $D^\star=1, D=2; D^\star=3, D=4$ ($+13.2\%$ to $+25.0\%$ off-shell errors at $(0.08,0.13)\,a_t^{-1}$; ref `#3` pole shifts $+3.450\ \mathrm{MeV}$, so does not identify authors' code) |
+| **E7** | `arXiv:2607.19009v1`, Eq. (725) ($C_1^{1+}({}^3D_1\to{}^3D_1)$) | $-\zeta(2f+\zeta)$ | Exact term is $-\zeta(2f+3\zeta)$; diff $+g^2\zeta^2/6$, converting $O(p^{+4})$ barrier to $O(p^{-4})$ divergence at threshold (ref `#3` pole shifts $+0.081\ \mathrm{MeV}$, so does not identify authors' code) |
 | **E8** | `arXiv:2607.19009v1`, line 1303 | Virtual bound state crosses $+\sqrt{|q^\star|}$ | Condition is $q^\star\cot\delta = i q^\star = -|q^\star|$ (negative, linear) |
 | **E9** | `arXiv:2607.19009v1`, lines 112/118, 773/779, 960 | Shared ORCID `0000-0003-1109-1473`; `\left[..\right)`; $\hat\alpha 170$ | Duplicate author ORCID, mismatched LaTeX delimiter, missing `=` |
 | **E10** | `arXiv:2409.17059v3`, line 992 vs. line 1088 & `2505.05466v2` | $m_{D^*}/m_D = 1.0663$, $E_{DD^*}/m_D = 2.0663$ | $2049/1927 = 1.063311$, $E_{DD^*}/m_D = 2.063311$ ($+5.76\ \mathrm{MeV}$ shift) |

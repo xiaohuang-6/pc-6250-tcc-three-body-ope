@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """
-Complete certified verification suite for PC-006250:
-Three-body lattice-QCD extraction of the T_cc^+ pole with the one-pion-exchange cut.
+Certified verification suite for PC-006250 (partial result: literature audit,
+two-body BRH reproduction at m_pi ~ 391 MeV, spin-1 OPE kernel corrections,
+and primary-literature errata).
 
-Strictly pure direct physics on open-access primary literature parameters (no fabricated
-X252/X253 energy levels or covariance matrices). Uses SymPy exact symbolic algebra,
+No fit to the CLS X252/X253 spectra, no three-body pole extraction, and no
+K_df,3 constraint are performed (raw X252/X253 energies and covariance matrices
+are not publicly released as of 2026-12-26). Uses SymPy exact symbolic algebra,
 80-digit python-flint Arb interval arithmetic, and an independent Gauss-Legendre
-coupled-channel relativistic BRH integral-equation solver.
+coupled-channel relativistic BRH integral-equation solver on published two-body
+HadSpec parameters (arXiv:2607.19009v1).
 """
 
 from __future__ import annotations
@@ -929,8 +932,8 @@ def brh_E_pw_mat(p1: complex, p3: complex, mD: float, mDs: float, mpi: float, g:
 
 def solve_brh_MI(E: complex, mD: float, mDs: float, mpi: float, g: float,
                  alpha: float, pcut: float, N: int, gamma_S0: float, gamma_S1: float,
-                 gamma_D0: float, include_D: bool = True, fix_DD: bool = True,
-                 above_thr: bool = False) -> Tuple[np.ndarray, complex, complex]:
+                 gamma_D0: float, include_D: bool = True, swap_DDs: bool = True,
+                 fix_DD: bool = True, above_thr: bool = False) -> Tuple[np.ndarray, complex, complex]:
     """Solves the coupled 3S1-3D1 relativistic BRH integral equation and returns (M^I, det_II, rho)."""
     s = E * E
     sthr = (mD + mDs) ** 2
@@ -958,7 +961,7 @@ def solve_brh_MI(E: complex, mD: float, mDs: float, mpi: float, g: float,
     Emat = np.zeros((Mdim, Mdim), dtype=complex)
     for i in range(N):
         for j in range(N):
-            blk = brh_E_pw_mat(ks[i], ks[j], mD, mDs, mpi, g, swap_DDs=True, fix_DD=fix_DD)
+            blk = brh_E_pw_mat(ks[i], ks[j], mD, mDs, mpi, g, swap_DDs=swap_DDs, fix_DD=fix_DD)
             for a in range(L):
                 for b in range(L):
                     Emat[a * N + i, b * N + j] = blk[a, b]
@@ -980,13 +983,13 @@ def solve_brh_MI(E: complex, mD: float, mDs: float, mpi: float, g: float,
         Eqk = np.zeros((L, Mdim), dtype=complex)
         Ekq = np.zeros((Mdim, L), dtype=complex)
         for i in range(N):
-            b1 = brh_E_pw_mat(q, ks[i], mD, mDs, mpi, g, swap_DDs=True, fix_DD=fix_DD)
-            b2 = brh_E_pw_mat(ks[i], q, mD, mDs, mpi, g, swap_DDs=True, fix_DD=fix_DD)
+            b1 = brh_E_pw_mat(q, ks[i], mD, mDs, mpi, g, swap_DDs=swap_DDs, fix_DD=fix_DD)
+            b2 = brh_E_pw_mat(ks[i], q, mD, mDs, mpi, g, swap_DDs=swap_DDs, fix_DD=fix_DD)
             for a in range(L):
                 for b in range(L):
                     Eqk[a, b * N + i] = b1[a, b]
                     Ekq[a * N + i, b] = b2[a, b]
-        Eqq = brh_E_pw_mat(q, q, mD, mDs, mpi, g, swap_DDs=True, fix_DD=fix_DD)[:L, :L]
+        Eqq = brh_E_pw_mat(q, q, mD, mDs, mpi, g, swap_DDs=swap_DDs, fix_DD=fix_DD)[:L, :L]
         MEqk = Eqk - (Eqk * dvec[None, :]) @ ME
         MEkq = Ekq - ME @ (dvec[:, None] * Ekq)
         MEqq = Eqq - (Eqk * dvec[None, :]) @ MEkq
@@ -1103,13 +1106,59 @@ def verify_t5_brh_solver() -> dict:
     kw_s = dict(ref_kw); kw_s["include_D"] = False
     Ep_Sonly = newton_pole(0.6813 - 0.0046j, N=36, **kw_s)
 
-    # 5. Erroneous printed Eq. (725) diagnostic!
+    # 5. Four-variant kernel sensitivity check on ref fit #3 (corrected vs printed Eq. 725,
+    #    printed prose labels, and both printed together). Re-solving the pole shows all four
+    #    agree with the published pole and residues within uncertainties (0.08 to 3.56 MeV).
     kw_bad = dict(ref_kw); kw_bad["fix_DD"] = False
     MI_bad_test, det_bad_test, _ = solve_brh_MI(Ep_ref, N=36, **kw_bad)
     MI_ok_test, det_ok_test, _ = solve_brh_MI(Ep_ref, N=36, **ref_kw)
-    # Try finding pole with erroneous Eq. (725) starting from Ep_ref (use gentle Newton, record |det| shift)
     bad_det_ratio = abs(det_bad_test) / max(abs(det_ok_test), 1e-16)
-    assert abs(det_bad_test) > 1e-4, f"Erroneous Eq.725 did not shift det: {det_bad_test}"
+    assert abs(det_bad_test) > 1e-4, f"Printed Eq.725 did not shift det at fixed Ep_ref: {det_bad_test}"
+
+    kernel_variants = []
+    for label, sw, fx in (
+        ("corrected_both", True, True),
+        ("printed_Eq725_only", True, False),
+        ("printed_labels_only", False, True),
+        ("printed_both", False, False),
+    ):
+        kw_v = dict(ref_kw)
+        kw_v["swap_DDs"] = sw
+        kw_v["fix_DD"] = fx
+        Ev = newton_pole(Ep_ref, N=36, **kw_v)
+        cSv, cDv = extract_residues(Ev, N=36, **kw_v)
+        cSv_ph = math.atan2(cSv.imag, cSv.real) / (math.pi / 2.0)
+        cDv_ph = math.atan2(cDv.imag, cDv.real) / (math.pi / 2.0)
+        _, det_at_ref, _ = solve_brh_MI(Ep_ref, N=36, **kw_v)
+        kernel_variants.append({
+            "variant": label,
+            "swap_DDs_Dstar1_D2": sw,
+            "fix_DD_Eq725": fx,
+            "at_Re_E": round(Ev.real, 8),
+            "at_Im_E": round(Ev.imag, 8),
+            "Re_E_MeV": round(Ev.real * at_inv, 3),
+            "Im_E_MeV": round(Ev.imag * at_inv, 3),
+            "Gamma_MeV": round(-2.0 * Ev.imag * at_inv, 3),
+            "dRe_MeV_vs_corrected": round((Ev.real - Ep_ref.real) * at_inv, 3),
+            "dIm_MeV_vs_corrected": round((Ev.imag - Ep_ref.imag) * at_inv, 3),
+            "dGamma_MeV_vs_corrected": round(-2.0 * (Ev.imag - Ep_ref.imag) * at_inv, 3),
+            "abs_det_at_Ep_ref": float(abs(det_at_ref)),
+            "at_c_3S1_abs": round(abs(cSv), 4),
+            "at_c_3S1_phase_over_halfpi": round(cSv_ph, 4),
+            "at_c_3D1_abs": round(abs(cDv), 4),
+            "at_c_3D1_phase_over_halfpi": round(cDv_ph, 4),
+            "z_vs_pub": {
+                "Re_E": round((Ev.real - 0.682) / 0.002, 2),
+                "Im_E": round((Ev.imag - (-0.005)) / 0.001, 2),
+                "cS_abs": round((abs(cSv) - 1.7) / 0.2, 2),
+                "cS_phase": round((cSv_ph - 1.01) / 0.02, 2),
+                "cD_abs": round((abs(cDv) - 0.31) / 0.04, 2),
+                "cD_phase": round((cDv_ph - (-1.05)) / 0.09, 2),
+            },
+        })
+    # Sanity check: all three printed-formula variants reproduce the published ref #3 pole within 1 sigma
+    for kv in kernel_variants:
+        assert abs(kv["z_vs_pub"]["Re_E"]) < 1.0 and abs(kv["z_vs_pub"]["Im_E"]) < 1.0, kv
 
     # 6. Elastic unitarity check above threshold: Im(M) == M^dag rho M and |rho M|^2 <= 1
     unit_rows = []
@@ -1199,6 +1248,7 @@ def verify_t5_brh_solver() -> dict:
             "abs_det_at_Ep_ref_printed_Eq725": float(abs(det_bad_test)),
             "amplification_factor": float(bad_det_ratio),
         },
+        "kernel_variant_pole_shifts_ref3_N36": kernel_variants,
         "elastic_unitarity_above_thr": unit_rows,
         "mpi_trajectory_fixed_K0_g12p57": mpi_traj,
         "g_coupling_ramp": g_traj,
@@ -1230,13 +1280,13 @@ def build_errata_audit(t1: dict, t2: dict, t3: dict, t4: dict, t5: dict, hs_data
          "reported": "E_pole = 3854(15) - (i/2)*55(14) MeV vs prose Gamma = 54(14) MeV",
          "verified": f"AIC exact recompute Gamma = {t4['aic_16_models']['Gamma_MeV_from_minus2ImE']['mean']:.2f}({t4['aic_16_models']['Gamma_MeV_from_minus2ImE']['total_err']:.2f}) MeV",
          "confirmed": hs_data["reported_aic_averages"]["Gamma_eq309_MeV"] != hs_data["reported_aic_averages"]["Gamma_line317_MeV"]},
-        {"id": "E6", "source": "arXiv:2607.19009v1 line 693 (Sec. A.3)", "kind": "index_swap_fatal_if_verbatim",
+        {"id": "E6", "source": "arXiv:2607.19009v1 line 693 (Sec. A.3)", "kind": "index_swap_label_erratum",
          "reported": "incoming D=1, D*=2; outgoing D=3, D*=4",
-         "verified": f"Must be D*=1, D=2; D*=3, D=4; prose swap errors: SS {t2['numeric_audit_pi0p08_pf0p13']['3S1_3S1']['rel_err_prose_pct']:+.2f}%, 3P0 {t2['numeric_audit_pi0p08_pf0p13']['3P0_3P0']['rel_err_prose_pct']:+.2f}%, 3P2 {t2['numeric_audit_pi0p08_pf0p13']['3P2_3P2']['rel_err_prose_pct']:+.2f}%",
+         "verified": f"Algebra requires D*=1, D=2; D*=3, D=4; prose swap off-shell errors at (0.08,0.13) a_t^-1: SS {t2['numeric_audit_pi0p08_pf0p13']['3S1_3S1']['rel_err_prose_pct']:+.2f}%, 3P0 {t2['numeric_audit_pi0p08_pf0p13']['3P0_3P0']['rel_err_prose_pct']:+.2f}%, 3P2 {t2['numeric_audit_pi0p08_pf0p13']['3P2_3P2']['rel_err_prose_pct']:+.2f}% (ref #3 pole shift only {next(v['dRe_MeV_vs_corrected'] for v in t5['kernel_variant_pole_shifts_ref3_N36'] if v['variant']=='printed_labels_only'):+.3f} MeV; cannot infer authors' code)",
          "confirmed": abs(t2["numeric_audit_pi0p08_pf0p13"]["3S1_3S1"]["rel_err_prose_pct"]) > 10.0},
-        {"id": "E7", "source": "arXiv:2607.19009v1 Eq.(725) C_1^{1+}(3D1->3D1)", "kind": "algebraic_typo_fatal_if_verbatim",
+        {"id": "E7", "source": "arXiv:2607.19009v1 Eq.(725) C_1^{1+}(3D1->3D1)", "kind": "algebraic_typo_threshold_divergence",
          "reported": "-zeta*(2f + zeta)",
-         "verified": f"True term is -zeta*(2f + 3*zeta); diff_C1 = +g^2*zeta^2/6; printed Eq.(725) diverges as p^{t2['threshold_scaling_80dps']['3D1_3D1_printed_Eq725']['measured_log2_ratio']:.2f} at threshold (vs true p^+4)",
+         "verified": f"Exact term is -zeta*(2f + 3*zeta); diff_C1 = +g^2*zeta^2/6; printed Eq.(725) diverges as p^{t2['threshold_scaling_80dps']['3D1_3D1_printed_Eq725']['measured_log2_ratio']:.2f} at threshold (vs exact p^+4; ref #3 pole shift only {next(v['dRe_MeV_vs_corrected'] for v in t5['kernel_variant_pole_shifts_ref3_N36'] if v['variant']=='printed_Eq725_only'):+.3f} MeV; cannot infer authors' code)",
          "confirmed": t2["symbolic_diffs_under_Dstar1_D2"]["3D1_3D1_printed"]["diff_C1_over_g2"] == "zeta**2/6"},
         {"id": "E8", "source": "arXiv:2607.19009v1 line 1303", "kind": "sign_and_dimension_error",
          "reported": "virtual bound state crosses +sqrt(|q*|)",
@@ -1299,6 +1349,14 @@ def format_report(summary: dict) -> str:
     lines.append(f"  RESIDUES: cS={p5['at_c_3S1_abs']:.4f}*exp(i*{p5['at_c_3S1_phase_over_halfpi']:.4f}*pi/2) "
                  f"cD={p5['at_c_3D1_abs']:.4f}*exp(i*{p5['at_c_3D1_phase_over_halfpi']:.4f}*pi/2)")
     lines.append(f"  EQ725_DET_AMP={summary['T5_brh_solver']['erroneous_Eq725_diagnostic']['amplification_factor']:.3e}")
+    for kv in summary["T5_brh_solver"]["kernel_variant_pole_shifts_ref3_N36"]:
+        lines.append(
+            f"  VARIANT {kv['variant']}: at_E={kv['at_Re_E']:.6f}{kv['at_Im_E']:+.6f}i "
+            f"({kv['Re_E_MeV']:.3f}{kv['Im_E_MeV']:+.3f}i MeV, Gamma={kv['Gamma_MeV']:.3f} MeV, "
+            f"dRe={kv['dRe_MeV_vs_corrected']:+.3f}, dGam={kv['dGamma_MeV_vs_corrected']:+.3f}) "
+            f"cS={kv['at_c_3S1_abs']:.4f}*exp(i*{kv['at_c_3S1_phase_over_halfpi']:.4f}*pi/2) "
+            f"cD={kv['at_c_3D1_abs']:.4f}*exp(i*{kv['at_c_3D1_phase_over_halfpi']:.4f}*pi/2)"
+        )
     lines.append(f"T5_MPI_TRAJ_GAMMA_MeV={[r['Gamma_MeV'] for r in summary['T5_brh_solver']['mpi_trajectory_fixed_K0_g12p57']]}")
     lines.append(f"T6_ERRATA_CONFIRMED={sum(1 for e in summary['T6_errata'] if e['confirmed'])}/{len(summary['T6_errata'])}")
     lines.append("ALL_CHECKS_PASSED")

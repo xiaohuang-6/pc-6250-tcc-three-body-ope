@@ -867,6 +867,112 @@
         "g": 12.57
       }
     ],
+    "kernel_variant_pole_shifts_ref3_N36": [
+      {
+        "Gamma_MeV": 50.85,
+        "Im_E_MeV": -25.425,
+        "Re_E_MeV": 3864.006,
+        "abs_det_at_Ep_ref": 5.12786969482479e-07,
+        "at_Im_E": -0.00448727,
+        "at_Re_E": 0.68196364,
+        "at_c_3D1_abs": 0.3632,
+        "at_c_3D1_phase_over_halfpi": -1.0268,
+        "at_c_3S1_abs": 1.6684,
+        "at_c_3S1_phase_over_halfpi": 1.0011,
+        "dGamma_MeV_vs_corrected": 0.0,
+        "dIm_MeV_vs_corrected": -0.0,
+        "dRe_MeV_vs_corrected": -0.0,
+        "fix_DD_Eq725": true,
+        "swap_DDs_Dstar1_D2": true,
+        "variant": "corrected_both",
+        "z_vs_pub": {
+          "Im_E": 0.51,
+          "Re_E": -0.02,
+          "cD_abs": 1.33,
+          "cD_phase": 0.26,
+          "cS_abs": -0.16,
+          "cS_phase": -0.45
+        }
+      },
+      {
+        "Gamma_MeV": 51.073,
+        "Im_E_MeV": -25.537,
+        "Re_E_MeV": 3864.087,
+        "abs_det_at_Ep_ref": 0.0020509686055559043,
+        "at_Im_E": -0.00450698,
+        "at_Re_E": 0.681978,
+        "at_c_3D1_abs": 0.3716,
+        "at_c_3D1_phase_over_halfpi": -1.0472,
+        "at_c_3S1_abs": 1.6695,
+        "at_c_3S1_phase_over_halfpi": 1.0027,
+        "dGamma_MeV_vs_corrected": 0.223,
+        "dIm_MeV_vs_corrected": -0.112,
+        "dRe_MeV_vs_corrected": 0.081,
+        "fix_DD_Eq725": false,
+        "swap_DDs_Dstar1_D2": true,
+        "variant": "printed_Eq725_only",
+        "z_vs_pub": {
+          "Im_E": 0.49,
+          "Re_E": -0.01,
+          "cD_abs": 1.54,
+          "cD_phase": 0.03,
+          "cS_abs": -0.15,
+          "cS_phase": -0.36
+        }
+      },
+      {
+        "Gamma_MeV": 51.454,
+        "Im_E_MeV": -25.727,
+        "Re_E_MeV": 3867.456,
+        "abs_det_at_Ep_ref": 0.058204010047526004,
+        "at_Im_E": -0.00454063,
+        "at_Re_E": 0.68257246,
+        "at_c_3D1_abs": 0.3753,
+        "at_c_3D1_phase_over_halfpi": -1.021,
+        "at_c_3S1_abs": 1.5999,
+        "at_c_3S1_phase_over_halfpi": 1.0142,
+        "dGamma_MeV_vs_corrected": 0.605,
+        "dIm_MeV_vs_corrected": -0.302,
+        "dRe_MeV_vs_corrected": 3.45,
+        "fix_DD_Eq725": true,
+        "swap_DDs_Dstar1_D2": false,
+        "variant": "printed_labels_only",
+        "z_vs_pub": {
+          "Im_E": 0.46,
+          "Re_E": 0.29,
+          "cD_abs": 1.63,
+          "cD_phase": 0.32,
+          "cS_abs": -0.5,
+          "cS_phase": 0.21
+        }
+      },
+      {
+        "Gamma_MeV": 51.658,
+        "Im_E_MeV": -25.829,
+        "Re_E_MeV": 3867.566,
+        "abs_det_at_Ep_ref": 0.0584089166571284,
+        "at_Im_E": -0.0045586,
+        "at_Re_E": 0.68259192,
+        "at_c_3D1_abs": 0.3864,
+        "at_c_3D1_phase_over_halfpi": -1.0398,
+        "at_c_3S1_abs": 1.6003,
+        "at_c_3S1_phase_over_halfpi": 1.0161,
+        "dGamma_MeV_vs_corrected": 0.808,
+        "dIm_MeV_vs_corrected": -0.404,
+        "dRe_MeV_vs_corrected": 3.56,
+        "fix_DD_Eq725": false,
+        "swap_DDs_Dstar1_D2": false,
+        "variant": "printed_both",
+        "z_vs_pub": {
+          "Im_E": 0.44,
+          "Re_E": 0.3,
+          "cD_abs": 1.91,
+          "cD_phase": 0.11,
+          "cS_abs": -0.5,
+          "cS_phase": 0.31
+        }
+      }
+    ],
     "luscher_g0_virtual_pole": {
       "E_pole_MeV": 3872.739,
       "at_E_pole": 0.6835049,
@@ -1028,18 +1134,18 @@
     {
       "confirmed": true,
       "id": "E6",
-      "kind": "index_swap_fatal_if_verbatim",
+      "kind": "index_swap_label_erratum",
       "reported": "incoming D=1, D*=2; outgoing D=3, D*=4",
       "source": "arXiv:2607.19009v1 line 693 (Sec. A.3)",
-      "verified": "Must be D*=1, D=2; D*=3, D=4; prose swap errors: SS +13.15%, 3P0 +25.02%, 3P2 -19.62%"
+      "verified": "Algebra requires D*=1, D=2; D*=3, D=4; prose swap off-shell errors at (0.08,0.13) a_t^-1: SS +13.15%, 3P0 +25.02%, 3P2 -19.62% (ref #3 pole shift only +3.450 MeV; cannot infer authors' code)"
     },
     {
       "confirmed": true,
       "id": "E7",
-      "kind": "algebraic_typo_fatal_if_verbatim",
+      "kind": "algebraic_typo_threshold_divergence",
       "reported": "-zeta*(2f + zeta)",
       "source": "arXiv:2607.19009v1 Eq.(725) C_1^{1+}(3D1->3D1)",
-      "verified": "True term is -zeta*(2f + 3*zeta); diff_C1 = +g^2*zeta^2/6; printed Eq.(725) diverges as p^-4.00 at threshold (vs true p^+4)"
+      "verified": "Exact term is -zeta*(2f + 3*zeta); diff_C1 = +g^2*zeta^2/6; printed Eq.(725) diverges as p^-4.00 at threshold (vs exact p^+4; ref #3 pole shift only +0.081 MeV; cannot infer authors' code)"
     },
     {
       "confirmed": true,

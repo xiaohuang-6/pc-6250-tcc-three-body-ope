@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this certified partial-result analysis of PC-006250, please cite it as below."
-title: "Certified Relativistic OPE Kernels, Left-Hand-Cut Analyticity Bounds, AIC/FV Audits, BRH Pole Reproduction, and Primary-Literature Errata for Three-Body T_cc^+ Lattice QCD (PC-006250)"
+message: "If you use this literature audit, two-body BRH reproduction, and spin-1 OPE kernel errata analysis for PC-006250, please cite it as below."
+title: "Literature Audit, Two-Body BRH Reproduction (m_pi ~ 391 MeV), Relativistic Spin-1 OPE Kernel Corrections, and Primary-Literature Errata for T_cc^+ Lattice QCD (PC-006250)"
 authors:
   - family-names: Huang
     given-names: Xiao
